@@ -183,3 +183,72 @@ body.peek #ghost{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .h,.h *,a,button,.scene,.me,.tag,.knob{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' shape-rendering='crispEdges'%3E%3Cpath d='M6 1h2v1h1v5h2v1h2v1h2v1h1v1h1v5h-1v2h-1v2h-9v-2h-1v-2h-1v-1h-1v-1h-1v-1h-1v-3h3v1h1V2h1z' fill='%23141414'/%3E%3Cpath d='M7 2h1v7h1V8h2v1h1v1h2v1h1v1h1v4h-1v2h-1v2h-7v-2h-1v-2h-1v-1h-1v-1h-1v-1h-1v-1h2v1h1v1h1V2z' fill='%23fff'/%3E%3C/svg%3E") 7 1,pointer}
 .h:hover .t{background:var(--cheek);border-radius:2px}
+
+/* ---------- round 11: from the Paper file ---------- */
+/* now card, right of the hero column on wide screens */
+.now{position:absolute;left:calc(50% + 384px);top:196px;width:224px;padding:14px 16px 12px;border:1px solid #e2e2e2;border-radius:8px;background:var(--white);font:400 13px/1.35 var(--grot);color:var(--line);box-shadow:0 14px 30px -24px rgba(0,0,0,.35);transition:opacity .9s ease 1.2s}
+html.pre .now{opacity:0}
+.now .nk{display:flex;align-items:center;gap:7px;font:500 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--halftone);margin-bottom:10px}
+.now .nk b{width:6px;height:6px;border-radius:50%;background:#5c8f6b;box-shadow:0 0 0 3px rgba(92,143,107,.16)}
+.now ul{margin:0;padding:0;list-style:none}
+.now li{display:flex;align-items:center;gap:9px;padding:5px 0;white-space:nowrap;border-top:1px dashed #e6e6e6}
+.now li:first-child{border-top:0}
+.ni{width:8px;height:8px;border-radius:2px;flex:none}
+.ni.t{background:#5c8f6b}.ni.s{background:var(--cheek);box-shadow:inset 0 0 0 1px #b5636b}.ni.c{background:linear-gradient(90deg,#141414 0 50%,#909090 50%)}
+@media (max-width:1300px){.now{display:none}}
+
+/* konami hint */
+.konami{position:absolute;right:max(24px,3vw);top:22px;font:500 9px/1 var(--mono);letter-spacing:.18em;color:var(--halftone);opacity:.32;pointer-events:none;user-select:none}
+@media (hover:none),(max-width:900px){.konami{display:none}}
+
+/* austin bat */
+.bat{position:relative;border:0;background:none;padding:2px;margin-left:4px;width:34px;height:22px;-webkit-tap-highlight-color:transparent}
+.bat svg{width:30px;height:15px;overflow:visible;fill:var(--ink);display:block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bat .w{transform-box:view-box;transform-origin:20px 9px}
+.bat:hover svg,.bat:focus-visible svg,.bat.on svg{transform:translateY(-3px)}
+.bat:hover .w,.bat:focus-visible .w,.bat.on .w{animation:flap .5s ease-in-out 3}
+@keyframes flap{50%{transform:scaleY(-.45)}}
+.bat .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);font:500 9.5px/1 var(--mono);letter-spacing:.02em;background:var(--ink);color:var(--white);padding:6px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s}
+.bat:hover .tip,.bat:focus-visible .tip,.bat.on .tip{opacity:1;transform:translate(-50%,0)}
+.bat:focus-visible{outline:1.5px solid var(--rose);outline-offset:3px;border-radius:4px}
+@media (max-width:640px){.bat .tip{left:auto;right:-8px;bottom:auto;top:calc(100% + 8px);transform:translateY(-4px)}.bat:hover .tip,.bat.on .tip{transform:none}}
+
+/* bat swarm (konami) */
+.swarm{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.swarm svg{position:absolute;left:0;top:0;width:30px;height:15px;fill:var(--ink);overflow:visible;will-change:transform}
+.swarm .w{transform-box:view-box;transform-origin:20px 9px;animation:flap .42s ease-in-out infinite}
+.toast{position:fixed;left:50%;bottom:28px;white-space:nowrap;transform:translate(-50%,8px);font:500 10px/1 var(--mono);background:var(--ink);color:var(--white);padding:8px 10px;border-radius:4px;opacity:0;transition:opacity .3s,transform .3s;z-index:41;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* runner polish */
+.hintchip kbd{font:inherit;display:inline-block;border:1px solid rgba(255,255,255,.7);border-bottom-width:2px;border-radius:3px;padding:1px 4px;margin:0 2px}
+.score{font-size:10px;letter-spacing:.12em;color:var(--halftone)}
+.score b{font-weight:500;color:var(--line);margin-left:10px}
+.arc{position:absolute;font:500 8px/1 var(--mono);color:var(--rose);background:var(--white);padding:1px 3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;transform:translateX(-50%)}
+.scene:hover .arc,.scene.tip .arc{opacity:1}
+#run .jarc{opacity:0;transition:opacity .3s}
+.scene:hover #run .jarc,.scene.tip #run .jarc{opacity:1}
+
+/* vurn, wider with a redacted scan panel */
+.vurn .frame{max-width:992px}
+.vbox{max-width:992px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center;padding:52px 56px 54px}
+.vk{display:flex;align-items:center;gap:8px}
+.vk svg{width:15px;height:15px}
+.vn{font-size:104px;letter-spacing:-.035em}
+.vn .num{position:relative;display:inline-block}
+.mm{position:absolute;left:0;right:0;bottom:-14px;height:7px;display:flex;align-items:center;gap:5px;border-left:1px solid var(--rose);border-right:1px solid var(--rose)}
+.mm i{flex:1;height:1px;background:var(--rose)}
+.mm em{font:500 8px/1 var(--mono);font-style:normal;color:var(--rose);letter-spacing:.04em}
+.vl{margin-top:34px}
+.vscan{background:var(--ink);color:#d8d8d8;border-radius:8px;padding:16px 18px 14px;font:500 10.5px/1 var(--mono);transform:rotate(1.6deg);box-shadow:0 24px 40px -22px rgba(0,0,0,.55)}
+.vh{display:flex;justify-content:space-between;align-items:center;color:var(--white);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid #2c2c2c}
+.vh .dots{display:flex;gap:4px}.vh .dots b{width:6px;height:6px;border-radius:50%;background:#3a3a3a}
+.vr{display:flex;align-items:center;gap:10px;padding:9px 0}
+.crit{flex:none;font-size:8.5px;letter-spacing:.08em;color:var(--white);background:#b3261e;padding:3px 5px;border-radius:2px}
+.red{height:8px;border-radius:2px;background:repeating-linear-gradient(90deg,#3d3d3d 0 9px,#333 9px 11px)}
+.vf{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:1px solid #2c2c2c;color:#a8a8a8}
+.vf b{font-weight:500;color:var(--cheek);font-size:13px}
+.vx{margin-top:10px;font-size:9px;color:#6f6f6f;letter-spacing:.06em}
+@media (max-width:900px){.vbox{grid-template-columns:1fr;gap:36px}.vscan{transform:none;max-width:420px}}
+@media (max-width:640px){.vbox{padding:30px 22px 26px}.vn{font-size:60px}.vl{margin-top:28px}.mm{bottom:-11px}}
+@media (prefers-reduced-motion:reduce){.bat .w{animation:none!important}}
