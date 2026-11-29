@@ -227,14 +227,13 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  scene.addEventListener("pointerdown",e=>{ty=e.clientY;if(e.pointerType==="mouse"){if(e.button===2)return;jump()}});
  scene.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"&&ty!==null){if(e.clientY-ty>24){duckHold=true;setTimeout(()=>duckHold=false,650)}else jump()}ty=null});
  scene.addEventListener("contextmenu",e=>{e.preventDefault();duckHold=true;setTimeout(()=>duckHold=false,650)});
- hint.textContent=touch?"tap to jump":"space to jump";setScore();
+ hint.textContent="";setScore();
  car.style.display="none";plane.style.display=pshadow.style.display="none";
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){intro=1;pose(manX(),0);car.style.display="";car.setAttribute("transform",`translate(${manX()+120} 0)`)}
  else{var running=true,ticking=true;requestAnimationFrame(tick);
   const resume=()=>{if(running&&!ticking&&!document.hidden){ticking=true;last=performance.now();requestAnimationFrame(tick)}};
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{running=es[0].isIntersecting;resume()}).observe(scene);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)running=false;else{running=true;resume()}})}
- hint.classList.add("show");setTimeout(()=>hint.classList.remove("show"),5500);
 })();
 
 /* ---------- previews ---------- */
