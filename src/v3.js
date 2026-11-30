@@ -10,7 +10,7 @@ const MK={
 };
 const L=(id,txt,mk)=>`<span class="h" tabindex="0" role="button" data-id="${id}">${MK[mk]||""}<span class="t">${txt}</span><span class="m"><i></i></span></span>`;
 if(!document.getElementById("bio").children.length)document.getElementById("bio").innerHTML=[
- `I'm 14. Right now I'm building ${L("temper","Temper","temper")}, which watches the code AI agents ship and undoes what breaks.`,
+ `I'm 14. Right now I'm building ${L("temper","Temper","temper")}, which checks every change AI agents make on a real computer, then watches the live app and undoes what breaks.`,
  `I taught myself to ${L("dev","build software","code")}, and most of what I make ends up on ${L("net","the internet","globe")}.`,
  `Outside of that, I do ${L("design","design work","design")}, send ${L("oss","pull requests","oss")} to tools I use, and go to ${L("wins","hackathons","wins")}. I've won 5 so far.`
 ].map(p=>`<p>${p}</p>`).join("");
@@ -19,13 +19,13 @@ if(!document.getElementById("bio").children.length)document.getElementById("bio"
 const D={
  dev:{img:"contrib",fit:"contain",k:"1,284 this year",t:"GitHub contributions",d:"Every commit, PR and issue since I started.",url:"https://github.com/henrybrewer00-dotcom"},
  net:{type:"social"},
- temper:{img:"temper",k:"building now",t:"Temper",d:"Watches what your agents ship, undoes what breaks, and checks every change first.",url:"https://temper-beta.vercel.app"},
+ temper:{img:"temper",k:"building now",t:"Temper",d:"Checks every change your AI agents make on a real computer, then watches the live app and undoes what breaks.",url:"https://usetemper.app"},
  design:{type:"pair",k:"design",t:"ReMynd landing page",d:"Before and after my redesign.",url:"https://remynd.coduck.app"},
  oss:{img:"oss",k:"open source",t:"Pull requests",d:"Small fixes to SymPy, Biome and Astro.",url:"https://github.com/henrybrewer00-dotcom"},
  wins:{img:"wins",pos:"center 0%",k:"5 wins",t:"Hackathons",d:"3rd at EVOLVE with Temper, plus InsForge, Frontier Tower and a16z × Cursor."}
 };
 const FEATS=[
- {img:"temper",file:"temper — home",t:"Temper",k:"building now",d:"What I spend most of my time on right now. Temper watches what your agents ship, undoes what breaks, and checks every change first. The agents that check the work are separate from the one that writes it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.",l:[["temper-beta.vercel.app","https://temper-beta.vercel.app"]],pos:"center top"},
+ {img:"temper",file:"temper — home",t:"Temper",k:"building now",d:"What I spend most of my time on right now. Temper checks every change your agents make by running your app on a real computer, whichever agent wrote it. Once it ships, Temper keeps watching the live app, and if something breaks it takes back the change that caused it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.",l:[["usetemper.app","https://usetemper.app"]],pos:"center top"},
  {type:"vurn"},
  {type:"ba",file:"remynd — landing page redesign",t:"ReMynd landing page",k:"design",d:"I redesigned the landing page for ReMynd, a Mac app that remembers your screen. Both sides are recordings of the real sites. Move across the frame to compare, or open them live below.",l:[["Before, live","https://remyndai.com"],["After, live","https://remynd.coduck.app"]]},
  {img:"wins",file:"evolve — third place",t:"Hackathons",k:"5 wins",d:"I've won 5 hackathons. This is 3rd place at EVOLVE, with Chamath Palihapitiya. The others were InsForge, Frontier Tower and a16z × Cursor.",ar:"5/4",pos:"center 0%"},
@@ -37,7 +37,7 @@ const ALSO=[["Crawft","past","An AI monitoring tool for schools. I helped start 
 const lk=l=>l?`<div class="lk">${l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>`:"";
 const SEL=`<span class="sel"><b></b><b></b><b></b><b></b></span>`;
 if(!document.getElementById("feats").children.length)document.getElementById("feats").innerHTML=FEATS.map(f=>{
- if(f.type==="vurn")return `<article class="feat vurn rv"><div class="frame"><b>vurn ai — security</b><span>highlight</span></div><div class="vbox"><div class="vk">Vurn AI</div><div class="vn ink">40,000+</div><div class="vl ink">Shopify accounts were open to critical vulnerabilities that Vurn AI found.</div><div class="vd ink">Vurn AI is a tool I built that scans code for security holes.</div></div></article>`;
+ if(f.type==="vurn")return `<article class="feat vurn rv"><div class="frame"><b>vurn ai — security</b><span>highlight</span></div><div class="vbox"><div class="vtext"><div class="vk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l5.6 2.1v4.3c0 3.4-2.4 6.1-5.6 7.2-3.2-1.1-5.6-3.8-5.6-7.2V3.3z" fill="#141414"/><path d="M5.4 8.1l1.8 1.8 3.5-3.7" stroke="#ecc1c1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Vurn AI</div><div class="vn ink"><span class="num">40,000+<span class="mm"><i></i><em>accounts</em><i></i></span></span></div><div class="vl ink">Shopify accounts were open to critical vulnerabilities that Vurn AI found.</div><div class="vd ink">Vurn AI is a tool I built that scans code for security holes.</div></div><div class="vscan" aria-hidden="true"><div class="vh"><span>$ vurn scan</span><span class="dots"><b></b><b></b><b></b></span></div><div class="vr"><span class="crit">CRITICAL</span><span class="red" style="width:78%"></span></div><div class="vr"><span class="crit">CRITICAL</span><span class="red" style="width:62%"></span></div><div class="vr"><span class="crit">CRITICAL</span><span class="red" style="width:70%"></span></div><div class="vf"><span>accounts exposed</span><b>40,000+</b></div><div class="vx">details redacted</div></div></div></article>`;
  const media=f.type==="ba"
   ?`<div class="shot ba"><div class="cmp" id="cmp" style="--x:50%"><div class="pane before"><video muted loop playsinline preload="none" poster="/assets/v3/img/rm-before.jpg" data-src="/assets/v3/vid/rm-before.mp4" aria-label="ReMynd landing page before the redesign (remyndai.com)"></video></div><div class="pane after"><video muted loop playsinline preload="none" poster="/assets/v3/img/rm-after.jpg" data-src="/assets/v3/vid/rm-after.mp4" aria-label="ReMynd landing page after Henry's redesign (remynd.coduck.app)"></video></div><button class="tag l" data-x="100">Before</button><button class="tag r" data-x="0">After</button><span class="bar"></span><span class="knob" aria-label="Drag to compare">↔</span></div>${SEL}</div>`
   :`<div class="shot"${f.ar?` style="aspect-ratio:${f.ar}"`:""}><img src="/assets/v3/img/${f.img}.jpg" alt="${f.t}" loading="lazy" style="object-position:${f.pos||"top"}">${SEL}</div>`;
@@ -101,7 +101,8 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  <radialGradient id="rim"><stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#9a9a9a"/></radialGradient>`;
  const ground=el("line",{x1:0,y1:G,x2:W,y2:G,stroke:INK,"stroke-width":1.1,"stroke-linecap":"round"});
  const dots=[];for(let i=0;i<38;i++)dots.push({e:el("line",{y1:G+7+(i%3)*6,y2:G+7+(i%3)*6,stroke:"#cfcfcf","stroke-width":1,"stroke-linecap":"round"}),x:Math.random()*W,len:4+(i*7)%16});
- const splats=el("g",{}),drops=el("g",{});
+ const splats=el("g",{}),drops=el("g",{}),dust=el("g",{});
+ const jarc=el("path",{class:"jarc",fill:"none",stroke:"#d4777f","stroke-width":1,"stroke-dasharray":"3 4","stroke-linecap":"round"}),arcL=document.getElementById("arc");
 
  /* ---- sports car, nose left ---- */
  const car=el("g",{});
@@ -149,11 +150,15 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  let bestScore=best,pts=0,mode="run",intro=0,phase=0,manY=0,vy=0,air=false,duck=0,duckHold=false,dead=0,rag=null;
  let obs=null,nextObs=2.6,speed=480,last=performance.now(),passed=false;
  const GRAV=1900,JV=-Math.sqrt(2*GRAV*120);
+ function puff(x,n,dir){for(let i=0;i<n;i++){const d=el("circle",{r:(1.4+Math.random()*1.8).toFixed(1),fill:"#bdbdbd"},dust);d._x=x+(Math.random()-.5)*8;d._y=G-1-Math.random()*3;d._vx=-(40+Math.random()*90)*dir;d._vy=-(10+Math.random()*30);d._t=0}}
+ function drawArc(x){const T=2*-JV/GRAV,R=speed*T;let d=`M${x} ${G-2}`;for(let i=1;i<=24;i++){const t=T*i/24;d+=`L${(x+speed*t).toFixed(1)} ${(G-2+JV*t+GRAV*t*t/2).toFixed(1)}`}
+  jarc.setAttribute("d",d);if(arcL){arcL.textContent=`jump · ${Math.round(R)} px`;arcL.style.left=(x+R/2)+"px";arcL.style.top=(G-2-120-16)+"px"}}
  /* car roof height (px above ground) along its length, nose at 0 */
  const carTop=dx=>dx<0||dx>178?0:dx<22?20:dx<56?24+(dx-22)*.15:dx<70?30+(dx-56)*1.1:dx<140?46:31;
  const baseX=()=>Math.max(70,Math.min(W*.28,320));
  function manX(){const e=1-Math.pow(1-intro,3);return baseX()-(1-e)*(baseX()+70)}
- function setScore(){score.textContent=pts||bestScore?`score ${pts}${bestScore?` · best ${bestScore}`:""}`:""}
+ const pad=n=>String(n).padStart(5,"0");
+ function setScore(){score.innerHTML=bestScore?`HI ${pad(bestScore)}<b>${pad(pts)}</b>`:`<b>${pad(pts)}</b>`}
  function pose(x,y){/* y = ground offset of feet (negative when in air) */
   const crouch=duck,hipY=G+y-30+crouch*12,hx=x;
   const lean=.12+crouch*.75,tl=25-crouch*3;const [sx,sy]=P2(hx,hipY,Math.PI-lean,tl);
@@ -177,7 +182,7 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
   car.style.display=kind==="car"?"":"none";plane.style.display=pshadow.style.display=kind==="plane"?"":"none";
   if(kind==="plane"&&!scene.dataset.duckHint){scene.dataset.duckHint=1;flash(touch?"swipe down to duck":"↓ to duck")}}
  const touch=matchMedia("(hover: none)").matches;
- function flash(t){hint.textContent=t;hint.classList.add("show");clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.remove("show"),2600)}
+ function flash(t){hint.textContent=t;hint.classList.add("show");clearTimeout(hint._t);hint._t=setTimeout(()=>{hint.classList.remove("show");setTimeout(keys,320)},2600)}
 
  /* ---- verlet ragdoll: points + sticks, pinned to nothing, ground at G ---- */
  const J=["head","neck","chest","waist","hip","kA","fA","kB","fB","eA","hA","eB","hB","waist2"];
@@ -245,17 +250,20 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
    if(mode==="run"&&!passed&&obs.x+span<x-10){passed=true;pts++;setScore();if(pts===4)flash("planes now")}
    if(obs.x<-220){obs=null;nextObs=(pts>8?.7:1.1)+Math.random()*1.6}}
   else{nextObs-=dt;if(nextObs<=0)spawn()}
-  if(mode==="run"){if(air){vy+=GRAV*dt;manY+=vy*dt;if(manY>=0){manY=0;vy=0;air=false}}pose(x,manY)}
+  if(mode==="run"){if(air){vy+=GRAV*dt;manY+=vy*dt;if(manY>=0){manY=0;vy=0;air=false;puff(x,5,1)}}pose(x,manY)}
   else{dead+=dt;if(rag){rag.acc=(rag.acc||0)+dt;while(rag.acc>=1/120){rag.acc-=1/120;stepRag(rag,1/120)}drawRag();
     if(rag.bleed>0){rag.bleed-=dt;const P=rag.P;if(Math.random()<.7){spurt(P.waist.x,P.waist.y,1,(P.waist.x-P.waist.ox)*120-40);spurt(P.waist2.x,P.waist2.y,1,(P.waist2.x-P.waist2.ox)*120+40)}}}
    if(dead>(rag&&rag.split?2.8:2.3))revive()}
   [...drops.children].forEach(d=>{d._vy+=GRAV*.7*dt;d._x+=d._vx*dt;d._y+=d._vy*dt;
    if(d._y>=G){const r=+d.getAttribute("r");el("ellipse",{cx:d._x.toFixed(1),cy:G+.5,rx:(r*2.2).toFixed(1),ry:(r*.55).toFixed(1),fill:"#a31d16",opacity:.85},splats);d.remove()}
    else{d.setAttribute("cx",d._x.toFixed(1));d.setAttribute("cy",d._y.toFixed(1))}});
+  [...dust.children].forEach(d=>{d._t+=dt;d._x+=(d._vx-speed*.35)*dt;d._y+=d._vy*dt;d._vy+=40*dt;if(d._t>.6){d.remove();return}
+   d.setAttribute("cx",d._x.toFixed(1));d.setAttribute("cy",d._y.toFixed(1));d.setAttribute("opacity",(1-d._t/.6).toFixed(2))});
+  if(!air&&mode==="run")drawArc(x);
   hint.style.left=x+"px";hint.style.top=(G-96+(mode==="run"?manY:0))+"px";
   if(running)requestAnimationFrame(tick);else ticking=false}
 
- function jump(){if(mode==="run"&&!air&&duck<.5){air=true;vy=JV}}
+ function jump(){if(mode==="run"&&!air&&duck<.5){air=true;vy=JV;puff(manX(),3,1)}}
  function size(){W=scene.clientWidth;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);ground.setAttribute("x2",W)}
  size();addEventListener("resize",size);
  const inView=()=>{const r=scene.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
@@ -268,13 +276,15 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  scene.addEventListener("pointerdown",e=>{ty=e.clientY;if(e.pointerType==="mouse"){if(e.button===2)return;jump()}});
  scene.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"&&ty!==null){if(e.clientY-ty>24){duckHold=true;setTimeout(()=>duckHold=false,650)}else jump()}ty=null});
  scene.addEventListener("contextmenu",e=>{e.preventDefault();duckHold=true;setTimeout(()=>duckHold=false,650)});
- hint.textContent="";setScore();
+ const keys=()=>{hint.textContent=""};
+ keys();setScore();
  car.style.display="none";plane.style.display=pshadow.style.display="none";
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){intro=1;pose(manX(),0);car.style.display="";car.setAttribute("transform",`translate(${manX()+120} 0)`)}
  else{var running=true,ticking=true;requestAnimationFrame(tick);
   const resume=()=>{if(running&&!ticking&&!document.hidden){ticking=true;last=performance.now();requestAnimationFrame(tick)}};
   if("IntersectionObserver" in window)new IntersectionObserver(es=>{running=es[0].isIntersecting;resume()}).observe(scene);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)running=false;else{running=true;resume()}})}
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)drawArc(manX());
 })();
 
 /* ---------- previews ---------- */
@@ -318,3 +328,28 @@ addEventListener("mousemove",e=>{if(!active||touch||card.classList.contains("liv
  if(e.clientX<Math.min(r.left,t.left)-2||e.clientX>t.right+2||e.clientY<t.top+3||e.clientY>t.bottom-2)close()},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 addEventListener("scroll",()=>{if(active)place(active)},{passive:true});addEventListener("resize",()=>{if(active)place(active)});
+
+/* ---------- easter eggs: austin bat, konami swarm ---------- */
+(function(){
+ const bat=document.getElementById("bat");if(!bat)return;const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let taps=[];bat.addEventListener("click",e=>{e.stopPropagation();const n=performance.now();taps=taps.filter(t=>n-t<1200);taps.push(n);if(taps.length>=3){taps=[];swarm()}bat.classList.remove("on");void bat.offsetWidth;bat.classList.add("on");clearTimeout(bat._t);bat._t=setTimeout(()=>bat.classList.remove("on"),2600)});
+ document.addEventListener("click",()=>bat.classList.remove("on"));
+ const SEQ=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","KeyB","KeyA"];let at=0,flying=false;
+ const BAT=bat.querySelector("svg").innerHTML;
+ function toast(t){const n=document.createElement("div");n.className="toast";n.textContent=t;document.body.appendChild(n);requestAnimationFrame(()=>n.classList.add("show"));setTimeout(()=>{n.classList.remove("show");setTimeout(()=>n.remove(),400)},2800)}
+ function swarm(){if(flying)return;flying=true;
+  if(calm){toast("~1.5M bats live under Congress Avenue Bridge");setTimeout(()=>flying=false,3000);return}
+  const box=document.createElement("div");box.className="swarm";document.body.appendChild(box);
+  const W=innerWidth,H=innerHeight,N=W<640?9:16,bats=[];
+  for(let i=0;i<N;i++){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 40 20");s.innerHTML=BAT;
+   s.querySelectorAll(".w").forEach(w=>w.style.animationDelay=(-Math.random()*.4).toFixed(2)+"s");box.appendChild(s);
+   bats.push({s,y:H*(.18+Math.random()*.5),d:Math.random()*1.6,v:.55+Math.random()*.25,a:10+Math.random()*22,f:1.5+Math.random()*1.5,k:.6+Math.random()*.6})}
+  const t0=performance.now();
+  (function step(now){const t=(now-t0)/1000;let live=0;
+   bats.forEach(b=>{const p=(t-b.d)*b.v/3.4;if(p<0||p>1.08){b.s.style.opacity=0;if(p<0)live++;return}live++;
+    const x=-40+p*(W+80),y=b.y-p*H*.12+Math.sin(t*b.f+b.d*4)*b.a;b.s.style.opacity=1;b.s.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${b.k})`});
+   if(live)requestAnimationFrame(step);else{box.remove();flying=false}})(t0);
+  toast("~1.5M bats live under one bridge in Austin")}
+ addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  at=e.code===SEQ[at]?at+1:(e.code===SEQ[0]?1:0);if(at===SEQ.length){at=0;swarm()}});
+})();
