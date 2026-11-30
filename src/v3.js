@@ -140,7 +140,8 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  const legB=el("path",{"stroke-width":2.6,opacity:.75},man),armB=el("path",{"stroke-width":2.3,opacity:.75},man),
   torso=el("path",{"stroke-width":3.2},man),neck=el("path",{"stroke-width":2.4},man),
   head=el("circle",{r:7.2,fill:"#fff","stroke-width":2.2},man),hair=el("path",{fill:INK,stroke:"none"},man),
-  legA=el("path",{"stroke-width":2.6},man),armA=el("path",{"stroke-width":2.3},man);
+  legA=el("path",{"stroke-width":2.6},man),armA=el("path",{"stroke-width":2.3},man),
+  torso2=el("path",{"stroke-width":3.2},man),stumps=el("g",{stroke:"none",fill:"#a31d16"},man);
 
  const P2=(x,y,a,l)=>[x+Math.sin(a)*l,y+Math.cos(a)*l];
  function limb(x,y,a1,l1,a2,l2,foot){const [x1,y1]=P2(x,y,a1,l1),[x2,y2]=P2(x1,y1,a1+a2,l2);let d=`M${x.toFixed(1)} ${y.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;if(foot)d+=`l${foot} 0`;return d}
@@ -183,14 +184,55 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
  const touch=matchMedia("(hover: none)").matches;
  function flash(t){hint.textContent=t;hint.classList.add("show");clearTimeout(hint._t);hint._t=setTimeout(()=>{hint.classList.remove("show");setTimeout(keys,320)},2600)}
 
+ /* ---- verlet ragdoll: points + sticks, pinned to nothing, ground at G ---- */
+ const J=["head","neck","chest","waist","hip","kA","fA","kB","fB","eA","hA","eB","hB","waist2"];
+ function mkRag(x,y,v,split){const hipY=G+y-30,P={};
+  const put=(k,px,py,vx,vy)=>{P[k]={x:px,y:py,ox:px-vx/120,oy:py-vy/120}};
+  /* car hits the shins: low points take the most speed, so he flips forward */
+  const lo=-v*.8,hi=-v*.42,up=-(430+Math.random()*120);
+  put("hip",x,hipY,(lo+hi)/2,up);put("waist",x+1.5,hipY-12,hi*1.05,up*1.05);put("chest",x+3,hipY-25,hi,up*1.1);put("neck",x+3.6,hipY-29,hi*.95,up*1.1);put("head",x+5,hipY-36,hi*.9,up*1.15);
+  put("kA",x+4,hipY+15,lo*1.1,up*.8);put("fA",x+3,hipY+30,lo*1.25,up*.6);put("kB",x-3,hipY+15,lo*1.05,up*.8);put("fB",x-5,hipY+30,lo*1.2,up*.6);
+  put("eA",x+10,hipY-16,hi*1.1,up);put("hA",x+16,hipY-8,hi*1.2,up*.9);put("eB",x-6,hipY-16,hi*.9,up);put("hB",x-9,hipY-7,hi*.8,up*.9);
+  P.waist2={...P.waist};
+  if(split){/* torn at the waist: the top half flies on, the legs drop near the car */
+   const sc=(k,f)=>{const p=P[k];p.ox=p.x-(p.x-p.ox)*f;p.oy=p.y-(p.y-p.oy)*f};
+   ["head","neck","chest","waist2","eA","hA","eB","hB"].forEach(k=>sc(k,1.3));["hip","waist","kA","fA","kB","fB"].forEach(k=>sc(k,.55))}
+  const L=(a,b)=>Math.hypot(P[a].x-P[b].x,P[a].y-P[b].y);
+  const S=[["head","neck"],["neck","chest"],["chest",split?"waist2":"waist"],["waist","hip"],["hip","kA"],["kA","fA"],["hip","kB"],["kB","fB"],["chest","eA"],["eA","hA"],["chest","eB"],["eB","hB"]].map(([a,b])=>[a,b,L(a,b),1]);
+  /* soft braces: keep the head off the chest, knees from folding flat, spine from snapping */
+  [["head","chest",.5],["hip","fA",.12],["hip","fB",.12],["neck","eA",.15],["neck","eB",.15]].forEach(([a,b,k])=>S.push([a,b,L(a,b),k]));
+  if(!split){S.push(["chest","hip",L("chest","hip"),.35])}
+  else{S.push(["chest","waist2",L("chest","waist2"),1])}
+  return {P,S,split,bleed:split?1.6:0}}
+ function stepRag(r,dt){const P=r.P,g=GRAV*.85*dt*dt;
+  for(const k of J){const p=P[k];if(r.split?false:k==="waist2")continue;const vx=(p.x-p.ox)*.995,vy=(p.y-p.oy)*.995;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+g}
+  for(let it=0;it<6;it++){for(const [a,b,l,k] of r.S){const A=P[a],B=P[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||.001,f=(d-l)/d*.5*k;A.x+=dx*f;A.y+=dy*f;B.x-=dx*f;B.y-=dy*f}
+   for(const k of J){const p=P[k],floor=G-(k==="head"?7:1.6);if(p.y>floor){p.y=floor;const vx=p.x-p.ox,vy=p.y-p.oy;p.ox=p.x-vx*.55;if(vy>0)p.oy=p.y+vy*.3}}}
+  if(!r.split)P.waist2.x=P.waist.x,P.waist2.y=P.waist.y}
+ const seg=(...k)=>"M"+k.map(n=>`${ragP(n).x.toFixed(1)} ${ragP(n).y.toFixed(1)}`).join("L");
+ let ragP=k=>rag.P[k];
+ function drawRag(){const P=rag.P;
+  torso.setAttribute("d",rag.split?seg("hip","waist"):seg("hip","waist","chest"));
+  torso2.setAttribute("d",rag.split?seg("waist2","chest"):"");
+  neck.setAttribute("d",seg("chest","neck"));
+  const h=P.head,n=P.neck,a=Math.atan2(h.y-n.y,h.x-n.x);head.setAttribute("cx",h.x.toFixed(1));head.setAttribute("cy",h.y.toFixed(1));
+  const R=7.2,c=Math.cos(a),si=Math.sin(a),pt=(u,v)=>`${(h.x+u*c-v*si).toFixed(1)} ${(h.y+u*si+v*c).toFixed(1)}`;
+  hair.setAttribute("d",`M${pt(1,-R)} A${R} ${R} 0 0 1 ${pt(2.4,R-.2)} C${pt(4.4,3)} ${pt(3.4,-3)} ${pt(1,-R)}Z`);
+  legA.setAttribute("d",seg("hip","kA","fA"));legB.setAttribute("d",seg("hip","kB","fB"));
+  armA.setAttribute("d",seg("chest","eA","hA"));armB.setAttribute("d",seg("chest","eB","hB"));
+  stumps.innerHTML=rag.split?`<circle cx="${P.waist.x.toFixed(1)}" cy="${P.waist.y.toFixed(1)}" r="2.6"/><circle cx="${P.waist2.x.toFixed(1)}" cy="${P.waist2.y.toFixed(1)}" r="2.6"/>`:"";
+  const mx=(P.hip.x+P.chest.x)/2;shadow.setAttribute("cx",mx.toFixed(1));shadow.setAttribute("rx",rag.split?22:16)}
+ function spurt(x,y,n,vx){for(let i=0;i<n;i++){const d=el("circle",{r:(.8+Math.random()*1.8).toFixed(1),fill:Math.random()<.4?"#8e1410":"#b3261e"},drops);d._x=x;d._y=y;d._vx=vx+(Math.random()-.5)*160;d._vy=-(60+Math.random()*260)}}
+
  function hit(){if(mode!=="run")return;mode="dead";dead=0;
-  const x=manX();rag={x,y:manY,vx:-(speed*.55),vy:-560-Math.random()*120,rot:0,vr:-(5+Math.random()*3)};
+  const x=manX();const split=speed>600||Math.random()<.3;
+  rag=mkRag(x,manY,speed,split);man.removeAttribute("transform");drawRag();
   const by=G+manY-34;for(let i=0;i<26;i++){const d=el("circle",{r:(1+Math.random()*2.4).toFixed(1),fill:i%3?"#b3261e":"#8e1410"},drops);
    d._x=x+4;d._y=by+Math.random()*16;d._vx=-(80+Math.random()*420);d._vy=-(120+Math.random()*420);}
-  flash("ouch");
+  flash(split?"split in half":"ouch");
   if(pts>bestScore){bestScore=pts;try{localStorage.setItem("hb-runner-best",bestScore)}catch(e){}const b=document.getElementById("bestrun");if(b)b.textContent=bestScore}
   pts=0;setScore()}
- function revive(){mode="run";intro=0;manY=0;vy=0;air=false;duck=0;rag=null;man.removeAttribute("transform");
+ function revive(){mode="run";intro=0;manY=0;vy=0;air=false;duck=0;rag=null;man.removeAttribute("transform");torso2.setAttribute("d","");stumps.innerHTML="";shadow.setAttribute("rx",12);
   [...splats.children].forEach(s=>{s.style.transition="opacity 1.6s";s.style.opacity=0;setTimeout(()=>s.remove(),1700)})}
 
  function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -209,10 +251,9 @@ try{document.getElementById("bestrun").textContent=+localStorage.getItem("hb-run
    if(obs.x<-220){obs=null;nextObs=(pts>8?.7:1.1)+Math.random()*1.6}}
   else{nextObs-=dt;if(nextObs<=0)spawn()}
   if(mode==="run"){if(air){vy+=GRAV*dt;manY+=vy*dt;if(manY>=0){manY=0;vy=0;air=false;puff(x,5,1)}}pose(x,manY)}
-  else{dead+=dt;if(rag){rag.vy+=GRAV*.8*dt;rag.x+=rag.vx*dt;rag.y+=rag.vy*dt;rag.rot+=rag.vr*dt;
-    const floor=24*Math.abs(Math.sin(rag.rot))-4;if(rag.y>floor&&rag.vy>0){rag.y=floor;rag.vy*=-.25;rag.vx*=.55;rag.vr*=.4}
-    man.setAttribute("transform",`translate(${(rag.x-x).toFixed(1)} ${(rag.y-manY).toFixed(1)}) rotate(${(rag.rot*57).toFixed(1)} ${x} ${G+manY-30})`);shadow.setAttribute("cx",rag.x)}
-   if(dead>1.8)revive()}
+  else{dead+=dt;if(rag){rag.acc=(rag.acc||0)+dt;while(rag.acc>=1/120){rag.acc-=1/120;stepRag(rag,1/120)}drawRag();
+    if(rag.bleed>0){rag.bleed-=dt;const P=rag.P;if(Math.random()<.7){spurt(P.waist.x,P.waist.y,1,(P.waist.x-P.waist.ox)*120-40);spurt(P.waist2.x,P.waist2.y,1,(P.waist2.x-P.waist2.ox)*120+40)}}}
+   if(dead>(rag&&rag.split?2.8:2.3))revive()}
   [...drops.children].forEach(d=>{d._vy+=GRAV*.7*dt;d._x+=d._vx*dt;d._y+=d._vy*dt;
    if(d._y>=G){const r=+d.getAttribute("r");el("ellipse",{cx:d._x.toFixed(1),cy:G+.5,rx:(r*2.2).toFixed(1),ry:(r*.55).toFixed(1),fill:"#a31d16",opacity:.85},splats);d.remove()}
    else{d.setAttribute("cx",d._x.toFixed(1));d.setAttribute("cy",d._y.toFixed(1))}});
