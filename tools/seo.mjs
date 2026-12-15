@@ -13,7 +13,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const item = (id) => ITEMS.find((it) => it.id === id);
 // absolute links only: "#prs" and mailto stay on the page, relative asset paths become full URLs
 const abs = (href) => /^(https?:|mailto:|#)/.test(href) ? href : SITE + "/" + href.replace(/^\.?\//, "");
-const shown = ITEMS.filter((it) => it.kind !== "about" && it.kind !== "contact");
+const shown = ITEMS.filter((it) => !it.archived && it.kind !== "about" && it.kind !== "contact");
 const text = (it) => it.body || (it.list || []).join(", ");
 
 // ---------- JSON-LD ----------

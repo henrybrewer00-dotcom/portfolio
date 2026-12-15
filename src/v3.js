@@ -17,7 +17,7 @@ if(!document.getElementById("bio").children.length)document.getElementById("bio"
 
 /* ---------- data ---------- */
 const D={
- dev:{img:"contrib",fit:"contain",k:"1,284 this year",t:"GitHub contributions",d:"Every commit, PR and issue since I started.",url:"https://github.com/henrybrewer00-dotcom"},
+ dev:{img:"contrib",fit:"contain",k:"1,518 this year",t:"GitHub contributions",d:"My commits, pull requests and issues on GitHub.",url:"https://github.com/henrybrewer00-dotcom"},
  net:{type:"social"},
  temper:{img:"temper",k:"building now",t:"Temper",d:"Watches what your agents ship, undoes what breaks, and checks every change first.",url:"https://temper-beta.vercel.app"},
  design:{type:"pair",k:"design",t:"ReMynd landing page",d:"Before and after my redesign.",url:"https://remynd.coduck.app"},
@@ -25,7 +25,9 @@ const D={
  wins:{img:"wins",pos:"center 0%",k:"5 wins",t:"Hackathons",d:"3rd at EVOLVE with Temper, plus InsForge, Frontier Tower and a16z × Cursor."}
 };
 const FEATS=[
- {img:"temper",file:"temper — home",t:"Temper",k:"building now",d:"What I spend most of my time on right now. Temper watches what your agents ship, undoes what breaks, and checks every change first. The agents that check the work are separate from the one that writes it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.",l:[["temper-beta.vercel.app","https://temper-beta.vercel.app"]],pos:"center top"},
+ {img:"temper",file:"temper — home",t:"Temper",k:"342 merged PRs",d:"Temper checks code before it ships and rolls back changes that break things. Different agents write and check the code. Temper took 3rd at EVOLVE, the 8090 Software Factory hackathon.",l:[["temper-beta.vercel.app","https://temper-beta.vercel.app"]],pos:"center top"},
+ {type:"text",t:"Hornet",k:"private beta",d:"I built a CI runner and an agent sandbox on my own bare-metal server in the US. About six people use Hornet in private beta. It has a CLI and a dashboard, and it already runs Temper's checks."},
+ {img:"kinetic",video:true,file:"kinetic — component demos",t:"Kinetic",k:"open source",d:"I made 53 free animated UI components. Each one is a single HTML file you can copy into a project. You can also use Kinetic’s MCP server to find and add components from your code editor.",l:[["Live site","https://usekinetic.vercel.app"],["MCP server","https://usekinetic.vercel.app/mcp"],["Code","https://github.com/henrybrewer00-dotcom/kinetic"]]},
  {type:"vurn"},
  {type:"ba",file:"remynd — landing page redesign",t:"ReMynd landing page",k:"design",d:"I redesigned the landing page for ReMynd, a Mac app that remembers your screen. Both sides are recordings of the real sites. Move across the frame to compare, or open them live below.",l:[["Before, live","https://remyndai.com"],["After, live","https://remynd.coduck.app"]]},
  {img:"wins",file:"evolve — third place",t:"Hackathons",k:"5 wins",d:"I've won 5 hackathons. This is 3rd place at EVOLVE, with Chamath Palihapitiya. The others were InsForge, Frontier Tower and a16z × Cursor.",ar:"5/4",pos:"center 0%"},
@@ -33,12 +35,15 @@ const FEATS=[
  {img:"oss",file:"sympy — pull request",t:"Open source",k:"pull requests",d:"Small fixes to SymPy, Biome and Astro.",l:[["GitHub","https://github.com/henrybrewer00-dotcom"]]},
 
 ];
-const ALSO=[["Crawft","past","An AI monitoring tool for schools. I helped start it early on."],["SiteLight","side project","Built in 24 hours. Scaled to its first client in 10 days ($2)."],["S.I.E.G.E.","hardware","A small car that chases my dogs around the house."],["ROV sub","in progress","An underwater remote-controlled submarine I'm still building."]];
+const ALSO=[["Crawft","past","I cofounded Crawft, an AI monitoring tool for schools. I was CTO until I sold my stake."],["SiteLight","side project","Built in 24 hours. Scaled to its first client in 10 days ($2)."],["S.I.E.G.E.","hardware","A small car that chases my dogs around the house."],["ROV sub","in progress","An underwater remote-controlled submarine I'm still building."]];
 const lk=l=>l?`<div class="lk">${l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>`:"";
 const SEL=`<span class="sel"><b></b><b></b><b></b><b></b></span>`;
 if(!document.getElementById("feats").children.length)document.getElementById("feats").innerHTML=FEATS.map(f=>{
- if(f.type==="vurn")return `<article class="feat vurn rv"><div class="frame"><b>vurn ai — security</b><span>highlight</span></div><div class="vbox"><div class="vk">Vurn AI</div><div class="vn ink">40,000+</div><div class="vl ink">Shopify accounts were open to critical vulnerabilities that Vurn AI found.</div><div class="vd ink">Vurn AI is a tool I built that scans code for security holes.</div></div></article>`;
- const media=f.type==="ba"
+ if(f.type==="text")return `<article class="feat note rv"><div class="fcap"><div class="t ink">${f.t}</div><div class="k">${f.k}</div><div class="d ink">${f.d}</div></div></article>`;
+ if(f.type==="vurn")return `<article class="feat vurn rv"><div class="frame"><b>vurn ai — security</b><span>highlight</span></div><div class="vbox"><div class="vk">Vurn AI</div><div class="vn ink">40,000+</div><div class="vl ink">Shopify accounts I could access through a vulnerability Vurn AI found.</div><div class="vd ink">I built Vurn AI to scan code for security issues. It found this vulnerability the next day.</div><details class="vd" id="vurn-note"><summary>What I could access</summary><p>The figure counts the accounts the vulnerability gave me access to. It doesn’t mean I opened each account or viewed its data.</p><div class="lk"><a href="https://github.com/henrybrewer00-dotcom/henrybrewer00-dotcom/blob/5048f6357d0f0ad78c2e172b42a65c50216c9fab/README.md#L9" target="_blank" rel="noopener">My GitHub note ↗</a></div></details></div></article>`;
+ const media=f.video
+  ?`<div class="shot demo"><video controls muted playsinline preload="none" poster="/assets/v3/img/${f.img}.jpg" src="/assets/v3/vid/${f.img}.mp4" aria-label="${f.t} animated component demos"></video>${SEL}</div>`
+  :f.type==="ba"
   ?`<div class="shot ba"><div class="cmp" id="cmp" style="--x:50%"><div class="pane before"><video muted loop playsinline preload="none" poster="/assets/v3/img/rm-before.jpg" data-src="/assets/v3/vid/rm-before.mp4" aria-label="ReMynd landing page before the redesign (remyndai.com)"></video></div><div class="pane after"><video muted loop playsinline preload="none" poster="/assets/v3/img/rm-after.jpg" data-src="/assets/v3/vid/rm-after.mp4" aria-label="ReMynd landing page after Henry's redesign (remynd.coduck.app)"></video></div><button class="tag l" data-x="100">Before</button><button class="tag r" data-x="0">After</button><span class="bar"></span><span class="knob" aria-label="Drag to compare">↔</span></div>${SEL}</div>`
   :`<div class="shot"${f.ar?` style="aspect-ratio:${f.ar}"`:""}><img src="/assets/v3/img/${f.img}.jpg" alt="${f.t}" loading="lazy" style="object-position:${f.pos||"top"}">${SEL}</div>`;
  return `<article class="feat rv"><div class="frame"><b>${f.file}</b><span class="dim" data-img="${f.type==="ba"?"rm-after":f.img}"></span></div>${media}<div class="fcap"><div class="t ink">${f.t}</div><div class="k">${f.k}</div><div class="d ink">${f.d}</div>${lk(f.l)}</div></article>`}).join("");
