@@ -18,7 +18,7 @@ Email: henrybrewer00@gmail.com
   - It's built from a native Mac agent in Swift, a Windows agent in Rust (in progress), a TypeScript backend on Fastify and PostgreSQL, Next.js web consoles, and infrastructure on AWS.
   - It never records audio, camera video or location, and screenshot images are not sent to AI providers.
   - Crawft's site headline is "See the work you're paying for." Pricing isn't public; teams contact sales.
-- Vurn AI (cybersecurity): An AI tool that scans code for security holes. The day after I built it, it found critical vulnerabilities granting access to over 40,000 Shopify accounts.
+- [Vurn AI](https://www.henrybrewer.dev/#vurn-note) (cybersecurity): An AI tool that scans code for security holes. I estimated that over 40,000 Shopify accounts could have been affected.
   - Vurn AI scans the code of AI-written apps for security holes: leaked keys in the browser bundle, database tables with row-level security off, auth that only runs in the browser, IDOR and injection.
   - It works in two passes: a fast deterministic pass for secrets and database rules, then a reasoning pass with Claude that reviews the code through focused security lenses using a map of the repo.
   - Every finding from the reasoning pass is checked against the actual file, and dropped if the quoted code isn't there, so it doesn't report made-up bugs.
@@ -33,7 +33,8 @@ Email: henrybrewer00@gmail.com
   - Pricing was one-time scan packs through Stripe: $2 for one scan, $5 for three, $10 for eight.
   - Henry sold it with cold emails that each included a real scan naming the competitors AI recommended instead; in one batch, 26 of 28 businesses he checked were invisible to AI.
   - It was built with TypeScript, React, Vite and Tailwind, with InsForge for the database, auth and server functions, about 30,000 lines of code.
-- [Temper](https://github.com/henrybrewer00-dotcom/temper) (agentic software factory): An agentic software factory: it turns tickets into checked, ready-to-merge code. The agents that check the work are separate from the agent that writes it, and they test real behavior, not the AI's own tests. On 18 bugs it had never seen, Temper caught 17 and plain Claude caught 13. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.
+- [Temper](https://temper-beta.vercel.app) (agentic software factory): An agentic software factory: it turns tickets into checked, ready-to-merge code. The agents that check the work are separate from the agent that writes it, and they test real behavior, not the AI's own tests. On 18 bugs it had never seen, Temper caught 17 and plain Claude caught 13. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.
+  - The Temper repository has 342 merged PRs. Its checks run on Hornet.
   - Temper is a software factory that turns tickets into verified, ready-to-merge code. The agents that check the work are independent from the agent that writes it.
   - Tickets come in from Linear, a team inbox or a typed idea. For an idea, it asks clarifying questions and splits it into reviewable tickets. A list of what done means is locked before any code is written, and company rules are pulled from the team's Notion docs.
   - Every run gets its own sandbox: its own container, database copy and branch. A memory of past runs and bugs feeds the next build.
@@ -45,7 +46,8 @@ Email: henrybrewer00@gmail.com
   - It's built in TypeScript on Node. The demo moved a PHP billing app to TypeScript without changing its behavior.
   - Temper took 3rd place at EVOLVE, the 8090 Software Factory hackathon, in November 2026.
 - [Lily](https://lily.insforge.site) (voice AI): Calls my grandma every morning, has an actual conversation, then texts the family how she sounded.
-- [Kinetic](https://usekinetic.vercel.app/components) (open source): 53 animated UI components. Each one is a single HTML file you can copy without an account.
+- Hornet (private beta): I built a CI runner and an agent sandbox on my own bare-metal server in the US. About six people use Hornet in private beta. It has a CLI and a dashboard, and it already runs Temper's checks.
+- [Kinetic](https://usekinetic.vercel.app) (open source): I made 53 free animated UI components. Each one is a single HTML file you can copy into a project. You can also use Kinetic’s MCP server to find and add components from your code editor.
 - Some hackathon wins (hackathons): EVOLVE (8090 Software Factory): 3rd place with Temper, InsForge, Frontier Tower, a16z × Cursor
 - [Glasscast](https://github.com/henrybrewer00-dotcom/Glasscast) (open source): Screen Studio costs money, so I made a free one. Cinematic zooms, auto-captions, a webcam bubble, bring your own AI keys.
 - [This site](https://github.com/henrybrewer00-dotcom/portfolio) (design): My portfolio, designed from scratch. Behind the page is a koi pond drawn in ASCII tiles: black and white koi, little fish that scatter from your cursor, and wakes that light up where they swim. Rest the cursor and the koi come to look, and tiles flip over as you pass across them. The koi follow your cursor, and a click calls them over to that spot. My name decodes into the pond tile by tile. Black and white only.
@@ -81,7 +83,7 @@ Henry Brewer is 14 years old.
 Henry Brewer is from Austin, Texas.
 
 ### What is Vurn AI?
-Vurn AI is a tool Henry Brewer built that uses AI to scan code for security holes. The day after he built it, it found critical vulnerabilities granting access to over 40,000 Shopify accounts.
+Vurn AI is a tool Henry Brewer built that uses AI to scan code for security holes. Henry estimates that over 40,000 Shopify accounts were potentially affected by a finding.
 
 ### Was Henry Brewer the CTO of Crawft?
 Yes. Henry Brewer helped start Crawft, an AI monitoring tool for schools and managers, and was its CTO from mid-August 2026. He then sold his own stake. Crawft itself was not sold.
@@ -96,7 +98,7 @@ Henry Brewer goes to Alpha High School, part of Alpha School, which uses the 2 H
 Temper is an agentic software factory Henry Brewer built. It turns tickets into checked, ready-to-merge code, and the agents that check the work are separate from the agent that writes it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.
 
 ### What has Henry Brewer built?
-Kinetic, a library of 53 animated UI components; Temper, an agentic software factory; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building.
+Temper, a tool that checks AI-written code, with 342 merged PRs in its repository; Hornet, a CI runner and agent sandbox in private beta; Kinetic, 53 free animated UI components with an MCP server; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building.
 
 ### Has Henry Brewer won any hackathons?
 Yes. He took 3rd place at EVOLVE, the 8090 Software Factory hackathon, with Temper, and has won hackathons at InsForge, Frontier Tower and a16z × Cursor.

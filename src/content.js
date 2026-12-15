@@ -19,17 +19,17 @@ export const BIO = "Henry Brewer is a 14-year-old developer from Austin, Texas. 
 // Plain question-and-answer facts about Henry, for the FAQ schema on the home page (written by tools/seo.mjs).
 // Only facts that are already on the cards. Never his campus or address.
 export const QUICK = [["Age", "14"], ["Based in", "Austin, Texas"], ["School", "Alpha High School"], ["Does", "Builds software and AI projects"],
-  ["Projects", "Temper, Kinetic, Vurn AI, Lily, Glasscast, SiteLight"], ["Previously", "Crawft (cofounder and CTO, sold his stake)"]];
+  ["Projects", "Temper, Hornet, Kinetic, Vurn AI, Lily, Glasscast, SiteLight"], ["Previously", "Crawft (cofounder and CTO, sold his stake)"]];
 export const FAQ = [
   ["Who is Henry Brewer?", "Henry Brewer is a 14-year-old developer from Austin, Texas. He goes to Alpha High School and builds AI projects, like Vurn AI and Lily. He helped start Crawft and was its CTO before selling his stake."],
   ["How old is Henry Brewer?", "Henry Brewer is 14 years old."],
   ["Where is Henry Brewer from?", "Henry Brewer is from Austin, Texas."],
-  ["What is Vurn AI?", "Vurn AI is a tool Henry Brewer built that uses AI to scan code for security holes. The day after he built it, it found critical vulnerabilities granting access to over 40,000 Shopify accounts."],
+  ["What is Vurn AI?", "Vurn AI is a tool Henry Brewer built that uses AI to scan code for security holes. Henry estimates that over 40,000 Shopify accounts were potentially affected by a finding."],
   ["Was Henry Brewer the CTO of Crawft?", "Yes. Henry Brewer helped start Crawft, an AI monitoring tool for schools and managers, and was its CTO from mid-August 2026. He then sold his own stake. Crawft itself was not sold."],
   ["What is SiteLight?", "SiteLight was a side project Henry Brewer built as a challenge to get something to revenue in 10 days. It checked whether AI assistants recommend a local business. It made $2 from its first sale, and he has since shut it down."],
   ["Where does Henry Brewer go to school?", "Henry Brewer goes to Alpha High School, part of Alpha School, which uses the 2 Hour Learning model: academics in a short morning block, and afternoons for projects and life skills."],
   ["What is Temper?", "Temper is an agentic software factory Henry Brewer built. It turns tickets into checked, ready-to-merge code, and the agents that check the work are separate from the agent that writes it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon."],
-  ["What has Henry Brewer built?", "Kinetic, a library of 53 animated UI components; Temper, an agentic software factory; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building."],
+  ["What has Henry Brewer built?", "Temper, a tool that checks AI-written code, with 342 merged PRs in its repository; Hornet, a CI runner and agent sandbox in private beta; Kinetic, 53 free animated UI components with an MCP server; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building."],
   ["Has Henry Brewer won any hackathons?", "Yes. He took 3rd place at EVOLVE, the 8090 Software Factory hackathon, with Temper, and has won hackathons at InsForge, Frontier Tower and a16z × Cursor."],
   ["Does Henry Brewer contribute to open source?", "Yes. He has merged pull requests in SymPy, Biome and Astro."],
   ["How can I contact Henry Brewer?", "Email henrybrewer00@gmail.com, or find him on GitHub (henrybrewer00-dotcom) and X (@Henry_J_Brew)."],
@@ -68,7 +68,7 @@ export const ITEMS = [
       "It's built from a native Mac agent in Swift, a Windows agent in Rust (in progress), a TypeScript backend on Fastify and PostgreSQL, Next.js web consoles, and infrastructure on AWS.",
       "It never records audio, camera video or location, and screenshot images are not sent to AI providers.",
       "Crawft's site headline is \"See the work you're paying for.\" Pricing isn't public; teams contact sales."] },
-  { id: "vurn", tease: "Found bugs exposing 40,000+ Shopify accounts.", kind: "project", pinned: true, kicker: "cybersecurity", title: "Vurn AI", body: "An AI tool that scans code for security holes. The day after I built it, it found critical vulnerabilities granting access to over 40,000 Shopify accounts.", tags: ["Security", "Pentesting", "AI agents"],
+  { id: "vurn", tease: "Flagged a risk to Shopify accounts.", kind: "project", pinned: true, kicker: "cybersecurity", title: "Vurn AI", body: "An AI tool that scans code for security holes. I estimated that over 40,000 Shopify accounts could have been affected.", links: [{ label: "About the estimate", href: SITE + "/#vurn-note" }], tags: ["Security", "Pentesting", "AI agents"],
     // answer-only facts, from the Vurn AI codebase as of 2026-10-13
     facts: ["Vurn AI scans the code of AI-written apps for security holes: leaked keys in the browser bundle, database tables with row-level security off, auth that only runs in the browser, IDOR and injection.",
       "It works in two passes: a fast deterministic pass for secrets and database rules, then a reasoning pass with Claude that reviews the code through focused security lenses using a map of the repo.",
@@ -95,9 +95,9 @@ export const ITEMS = [
       { src: "assets/design/temper-graph.jpg", alt: "One Temper run as a graph: ticket, context, builder, then seven checks the builder can't see, then the fixer.", cap: "one run, as a graph" },
       { src: "assets/design/temper-claim.jpg", alt: "A Temper run stopped for a person: the builder said all tests passed and nothing was skipped, and the log shows 3 skipped.", cap: "a claim the logs contradicted" },
       { src: "assets/design/temper-ready.jpg", alt: "A Temper run that is ready to merge, with nothing open.", cap: "ready to merge" }],
-    links: [{ label: "Repo ↗", href: GH + "/temper" }],
+    links: [{ label: "Site ↗", href: "https://temper-beta.vercel.app" }],
     // answer-only facts, from Henry as of 2026-11-15
-    facts: ["Temper is a software factory that turns tickets into verified, ready-to-merge code. The agents that check the work are independent from the agent that writes it.",
+    facts: ["The Temper repository has 342 merged PRs. Its checks run on Hornet.", "Temper is a software factory that turns tickets into verified, ready-to-merge code. The agents that check the work are independent from the agent that writes it.",
       "Tickets come in from Linear, a team inbox or a typed idea. For an idea, it asks clarifying questions and splits it into reviewable tickets. A list of what done means is locked before any code is written, and company rules are pulled from the team's Notion docs.",
       "Every run gets its own sandbox: its own container, database copy and branch. A memory of past runs and bugs feeds the next build.",
       "Model mixing: Haiku or Opus builds and Opus checks. Haiku building with Opus checking cost half as much as plain Opus ($10.80 vs $21.60) with zero broken builds.",
@@ -108,7 +108,8 @@ export const ITEMS = [
       "It's built in TypeScript on Node. The demo moved a PHP billing app to TypeScript without changing its behavior.",
       "Temper took 3rd place at EVOLVE, the 8090 Software Factory hackathon, in November 2026."] },
   { id: "lily", tease: "Calls my grandma every morning.", kind: "project", kicker: "voice AI", title: "Lily", body: "Calls my grandma every morning, has an actual conversation, then texts the family how she sounded.", tags: ["ElevenLabs", "Twilio", "InsForge"], image: { src: "assets/lily-demo-poster.jpg", alt: "Lily's demo screen", cap: "lily · demo" }, links: [{ label: "Live ↗", href: "https://lily.insforge.site" }, { label: "Repo ↗", href: GH + "/lily" }] },
-  { id: "kinetic", kind: "oss", kicker: "open source", title: "Kinetic", body: "53 animated UI components. Each one is a single HTML file you can copy without an account.", links: [{ label: "Browse components ↗", href: "https://usekinetic.vercel.app/components" }, { label: "Code ↗", href: GH + "/kinetic" }] },
+  { id: "hornet", kind: "project", kicker: "private beta", title: "Hornet", body: "I built a CI runner and an agent sandbox on my own bare-metal server in the US. About six people use Hornet in private beta. It has a CLI and a dashboard, and it already runs Temper's checks." },
+  { id: "kinetic", kind: "oss", kicker: "open source", title: "Kinetic", body: "I made 53 free animated UI components. Each one is a single HTML file you can copy into a project. You can also use Kinetic’s MCP server to find and add components from your code editor.", links: [{ label: "Live site ↗", href: "https://usekinetic.vercel.app" }, { label: "MCP server ↗", href: "https://usekinetic.vercel.app/mcp" }, { label: "Code ↗", href: GH + "/kinetic" }] },
   { id: "wins", tease: "3rd at EVOLVE, plus InsForge, Frontier Tower, a16z × Cursor.", kind: "win", kicker: "hackathons", title: "Some hackathon wins", list: ["EVOLVE (8090 Software Factory): 3rd place with Temper", "InsForge", "Frontier Tower", "a16z × Cursor"],
     image: { src: "assets/hackathon/evolve-third-place.jpg", alt: "Henry and Chamath Palihapitiya holding Henry's EVOLVE third place certificate for Temper.", cap: "3rd place at EVOLVE · with Chamath" } },
   { id: "glasscast", tease: "A free Screen Studio, with AI built in.", kind: "oss", kicker: "open source", title: "Glasscast", body: "Screen Studio costs money, so I made a free one. Cinematic zooms, auto-captions, a webcam bubble, bring your own AI keys.", tags: ["Electron", "TypeScript", "macOS"], links: [{ label: "Repo ↗", href: GH + "/Glasscast" }] },
