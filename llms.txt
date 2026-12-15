@@ -45,12 +45,12 @@ Email: henrybrewer00@gmail.com
   - It's built in TypeScript on Node. The demo moved a PHP billing app to TypeScript without changing its behavior.
   - Temper took 3rd place at EVOLVE, the 8090 Software Factory hackathon, in November 2026.
 - [Lily](https://lily.insforge.site) (voice AI): Calls my grandma every morning, has an actual conversation, then texts the family how she sounded.
+- [Kinetic](https://usekinetic.vercel.app/components) (open source): 53 animated UI components. Each one is a single HTML file you can copy without an account.
 - Some hackathon wins (hackathons): EVOLVE (8090 Software Factory): 3rd place with Temper, InsForge, Frontier Tower, a16z × Cursor
 - [Glasscast](https://github.com/henrybrewer00-dotcom/Glasscast) (open source): Screen Studio costs money, so I made a free one. Cinematic zooms, auto-captions, a webcam bubble, bring your own AI keys.
 - [This site](https://github.com/henrybrewer00-dotcom/portfolio) (design): My portfolio, designed from scratch. Behind the page is a koi pond drawn in ASCII tiles: black and white koi, little fish that scatter from your cursor, and wakes that light up where they swim. Rest the cursor and the koi come to look, and tiles flip over as you pass across them. The koi follow your cursor, and a click calls them over to that spot. My name decodes into the pond tile by tile. Black and white only.
 - [ReMynd](https://remynd.coduck.app/) (design · redesign): A redesign of the landing page for ReMynd, a Mac app that remembers what was on your screen and what was said on your calls. Before: a dark page with a rotating app name and a product mockup. After: an open notebook, with today's date as the page and your screen history as its index.
 - [Lily's Drive-Thru](https://github.com/henrybrewer00-dotcom/voice-drive-thru) (voice AI): Order out loud. The AI takes it, upsells you once, reads the total back with tax, and fires a live ticket to the kitchen screen.
-- [Eleven Mile](https://github.com/henrybrewer00-dotcom/eleven-mile) (AI + audio): Pick two people and a topic and watch them rap-battle. Claude writes the bars, ElevenLabs raps them. A little dumb and I love it.
 - [PawBot](https://github.com/henrybrewer00-dotcom/PawBot) (accessibility): Helps older people use a computer one step at a time, like helping your grandparent figure out their email.
 - S.I.E.G.E. (robotics): A self-driving car that chases my dogs around while I'm busy. Sensors, steering logic, a lot of calibration, and wiring that looks worse than it works.
 - ROV Submarine (hardware · building now): A remote-controlled sub that has to survive real water. Most of the work is the unglamorous part: watertight, buoyant, and a battery that behaves.
@@ -96,7 +96,7 @@ Henry Brewer goes to Alpha High School, part of Alpha School, which uses the 2 H
 Temper is an agentic software factory Henry Brewer built. It turns tickets into checked, ready-to-merge code, and the agents that check the work are separate from the agent that writes it. It took 3rd place at EVOLVE, the 8090 Software Factory hackathon.
 
 ### What has Henry Brewer built?
-Temper, an agentic software factory; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building.
+Kinetic, a library of 53 animated UI components; Temper, an agentic software factory; Vurn AI; Lily, a voice AI that calls his grandma every morning and texts the family how she sounded; Glasscast, a free open-source screen recorder; PawBot, which helps older people use a computer; Lily's Drive-Thru, a voice ordering demo; SiteLight; a self-driving car; and an ROV submarine he is still building.
 
 ### Has Henry Brewer won any hackathons?
 Yes. He took 3rd place at EVOLVE, the 8090 Software Factory hackathon, with Temper, and has won hackathons at InsForge, Frontier Tower and a16z × Cursor.
