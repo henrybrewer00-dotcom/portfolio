@@ -44,14 +44,20 @@
   /* ---------- hero: type the prompt, then stream in the leads ---------- */
   const hero = $('[data-name="Hero"]');
   const typed = $('[data-name="Typed"]');
-  if (hero && typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const VIDEO = /[?&]video\b/.test(location.search);
+  if (VIDEO) document.documentElement.style.scrollBehavior = 'auto';
+  if (hero && typed && VIDEO) {
+    const full = typed.textContent; hero.classList.add('hero-play'); typed.textContent = '';
+    const rows = $$('.lead-row', hero), meta = $('.leads-meta', hero);
+    window.__heroSet = (p, n) => { typed.textContent = full.slice(0, Math.round(full.length * Math.max(0, Math.min(1, p)))); meta && meta.classList.toggle('in', n > 0); rows.forEach((r, k) => r.classList.toggle('in', k < n)); };
+  } else if (hero && typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const full = typed.textContent;
     hero.classList.add('hero-play');
     typed.textContent = '';
     const rows = $$('.lead-row', hero), meta = $('.leads-meta', hero);
     let i = 0;
     const type = () => {
-      if (i <= full.length) { typed.textContent = full.slice(0, i++); setTimeout(type, 22 + Math.random() * 26); return; }
+      if (i <= full.length) { typed.textContent = full.slice(0, i++); setTimeout(type, 14 + Math.random() * 16); return; }
       setTimeout(() => { meta && meta.classList.add('in'); rows.forEach((r, k) => setTimeout(() => r.classList.add('in'), 180 + k * 160)); }, 350);
     };
     setTimeout(type, 500);
