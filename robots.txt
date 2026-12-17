@@ -3,6 +3,10 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# /traxyai is an unofficial concept redesign of traxy.ai. Search engines may
+# crawl it only to see its noindex tags; AI crawlers are blocked from it, so it
+# never competes with the real traxy.ai in search or AI answers.
+
 # AI crawlers, named so it's clear they're allowed
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -17,5 +21,6 @@ User-agent: Applebot-Extended
 User-agent: CCBot
 Allow: /
 Disallow: /api/
+Disallow: /traxyai
 
 Sitemap: https://www.henrybrewer.dev/sitemap.xml
