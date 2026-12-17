@@ -30,7 +30,8 @@
     el.dataset.set.split(',').forEach(p => {
       const [k, v] = p.split('=').map(s => s.trim());
       const sc = scopeFor(el, k); if (!sc) return;
-      scopes.get(sc)[k] = parseVal(v);
+      const nv = parseVal(v);
+      scopes.get(sc)[k] = (k === 'faq' && String(scopes.get(sc)[k]) === String(nv)) ? 0 : nv;
       if (k === 'copied' && parseVal(v)) {
         const txt = sc.querySelector('code, pre, [data-name*="prompt" i] span')?.textContent || sc.textContent;
         navigator.clipboard?.writeText(txt.trim()).catch(() => {});
@@ -41,27 +42,30 @@
   }));
   render();
 
-  /* ---------- hero: type the prompt, then stream in the leads ---------- */
+  /* ---------- hero: type the prompt, press send, re-score the leads ---------- */
   const hero = $('[data-name="Hero"]');
   const typed = $('[data-name="Typed"]');
+  const send = $('.send-btn');
   const VIDEO = /[?&]video\b/.test(location.search);
   if (VIDEO) document.documentElement.style.scrollBehavior = 'auto';
-  if (hero && typed && VIDEO) {
-    const full = typed.textContent; hero.classList.add('hero-play'); typed.textContent = '';
-    const rows = $$('.lead-row', hero), meta = $('.leads-meta', hero);
-    window.__heroSet = (p, n) => { typed.textContent = full.slice(0, Math.round(full.length * Math.max(0, Math.min(1, p)))); meta && meta.classList.toggle('in', n > 0); rows.forEach((r, k) => r.classList.toggle('in', k < n)); };
-  } else if (hero && typed && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (hero && typed) {
     const full = typed.textContent;
-    hero.classList.add('hero-play');
-    typed.textContent = '';
-    const rows = $$('.lead-row', hero), meta = $('.leads-meta', hero);
-    let i = 0;
-    const type = () => {
-      if (i <= full.length) { typed.textContent = full.slice(0, i++); setTimeout(type, 14 + Math.random() * 16); return; }
-      setTimeout(() => { meta && meta.classList.add('in'); rows.forEach((r, k) => setTimeout(() => r.classList.add('in'), 180 + k * 160)); }, 350);
+    const setPhase = ph => { // 0 typing (bars empty), 1 send pressed, 2 bars filled
+      hero.classList.toggle('scoring', ph < 2);
+      send && send.classList.toggle('hit', ph === 1);
     };
-    setTimeout(type, 500);
-    window.__heroReplay = () => { rows.forEach(r => r.classList.remove('in')); meta && meta.classList.remove('in'); i = 0; typed.textContent = ''; setTimeout(type, 300); };
+    if (VIDEO) {
+      typed.textContent = ''; setPhase(0);
+      window.__heroSet = (p, ph) => { typed.textContent = full.slice(0, Math.round(full.length * Math.max(0, Math.min(1, p)))); setPhase(ph); };
+    } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typed.textContent = ''; setPhase(0);
+      let i = 0;
+      const type = () => {
+        if (i <= full.length) { typed.textContent = full.slice(0, i++); setTimeout(type, 14 + Math.random() * 16); return; }
+        setTimeout(() => { setPhase(1); setTimeout(() => setPhase(2), 180); }, 250);
+      };
+      setTimeout(type, 400);
+    }
   }
 
   /* ---------- scroll reveal ---------- */
