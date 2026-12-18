@@ -3,7 +3,8 @@
 @media(min-width:900px) and (max-width:1439px){.web-home [data-name="Hero"]{min-height:calc(100svh / (100vw / 1440px))}}
 @media(max-width:899px){.web-home [data-name="Hero copy"]{padding:28px 18px!important;gap:20px!important}.web-home [data-name="Hero copy"] h1{font-size:clamp(41px,8vw,70px)!important}.web-home [data-name="Viewfinder"]{min-height:320px;flex-basis:320px}.web-home .hero-demo-link{font-size:14px}.web-home .hero-proof-moved{margin-bottom:22px!important;justify-content:flex-start}.web-home .hero-copy-moved{flex-wrap:wrap;justify-content:center}}
 </style><style id="draft-viewfinder-shared-bounds">
-.web-home [data-name="Hero"] [data-name="Viewfinder"]{width:calc(100% - 240px);height:auto!important;min-height:350px;flex:1 0 350px;margin:0 auto 32px!important;border-radius:20px!important}
+.web-home [data-name="Hero"] [data-name="Viewfinder"]{width:calc(100% - 112px);height:auto!important;min-height:350px;max-height:665px;flex:1 0 350px;margin:0 auto 32px!important;border-radius:22px!important}
+@media(min-width:900px){.web-home [data-name="Hero copy"]{padding-top:clamp(34px,calc(34px + (100svh - 900px)*.22),105px)!important;padding-bottom:clamp(34px,calc(34px + (100svh - 900px)*.22),105px)!important}}
 .web-home [data-name="Hero"] .hx-read{width:35.714%!important;padding:14px 14px 12px 16px!important}.web-home .hx-read>div:first-child{font-size:clamp(12px,1vw,15px)!important;white-space:normal!important}.web-home .hx-ty{white-space:nowrap}.web-home .hx-read .chip5{height:28px}
 @keyframes hx-rpos{0%{left:60%}0.5%,25%{left:52%}25.5%,50%{left:58.857%}50.5%,75%{left:4%}75.5%,100%{left:60%}}
 @media(max-width:899px){.web-home [data-name="Hero"] [data-name="Viewfinder"]{width:calc(100% - 36px);height:clamp(230px,32svh,315px)!important;min-height:0;flex:0 0 auto;margin:0 auto 24px!important;border-radius:16px!important}.web-home [data-name="Hero"] .hx-read{width:86%!important;padding:10px!important}}
