@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Traxy redesign · Alternate hero · Henry Brewer</title><meta name="description" content="An unofficial concept redesign of Traxy by Henry Brewer."><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Inter:wght@400..700&display=swap"><link rel="stylesheet" href="/traxyai/v7.css"><script src="/traxyai/v7.js" defer></script></head><body class="web-alternate"><div data-frame="Chart alternate" style="width: 1440px; height: fit-content; background: var(--bg); position: relative; overflow: visible; display: flex; flex-direction: column; font-family: Geist, sans-serif; color: var(--text); padding: 0 48px 0; font-feature-settings: 'tnum'">
+  <style>
+.btn-red{height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius:var(--radius-sm);font:500 15px/1 Geist;letter-spacing:-0.01em;color:#fff;border:2px solid transparent;outline:1px solid var(--accent);outline-offset:-1px;background:linear-gradient(var(--accent),var(--accent)) padding-box,linear-gradient(180deg,rgba(255,255,255,.33),rgba(255,255,255,0) 50%) border-box,var(--accent) border-box;box-shadow:inset 0 0 5px 1px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.16);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-red:hover{background:linear-gradient(var(--accent-hover),var(--accent-hover)) padding-box,linear-gradient(180deg,rgba(255,255,255,.33),rgba(255,255,255,0) 50%) border-box,var(--accent-hover) border-box}
+.btn-red:active{transform:translateY(.5px);box-shadow:inset 0 0 5px 1px rgba(255,255,255,.16),0 1px 1px rgba(0,0,0,.14)}
+.btn-raise{height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:var(--radius-sm);font:500 15px/1 Geist;letter-spacing:-0.01em;color:var(--text);background:#FBFBFB;box-shadow:0 0 0 1px #DCDCDC,inset 0 1px 0 #fff,0 .5px 1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.03);cursor:pointer;transition:background .15s}
+.btn-raise:hover{background:#fff}
+.nl{color:var(--text-2);text-decoration:none;transition:color .15s}
+.nl:hover{color:var(--text)}
+</style>
+  <div data-name="Nav" style="height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-shrink: 0">
+    <div data-navigate="Home" data-transition="dissolve" style="display: flex; align-items: center; gap: 8px; width: 280px; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="#151515"><rect x="6" y="2" width="4.5" height="17" rx="2.25"></rect><path d="M6 15.5h4.5c0 2 1 3 3 3H15V23h-1.5C8.8 23 6 20.2 6 15.5Z"></path><rect x="2" y="7" width="12" height="4.2" rx="2.1"></rect><circle cx="17.8" cy="9.1" r="2.1"></circle><circle cx="21.6" cy="9.1" r="1.6" opacity=".6"></circle><circle cx="24.6" cy="9.1" r="1.1" opacity=".35"></circle></svg>
+      <span style="font: 600 20px/1 Geist; letter-spacing: -0.04em">traxy</span>
+    </div>
+    <div style="display: flex; gap: 32px; font: 400 15px/1 Geist"><a class="nl" href="#features">Product</a><a class="nl" href="https://traxy.ai/agencies">Agencies</a><a class="nl" href="https://traxy.ai">Customers</a><a class="nl" href="https://traxy.ai/pricing" data-navigate="Pricing" data-transition="dissolve" style="cursor: pointer">Pricing</a><a class="nl" href="https://traxy.ai">API</a></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: 280px; font: 400 15px/1 Geist">
+      <a class="nl" href="https://app.traxy.ai">Log in</a>
+      <div class="btn-red" data-navigate="Get started" data-transition="dissolve" style="height: 36px; padding: 0 14px; font-size: 14px; cursor: pointer">Get started</div>
+    </div>
+  </div>
+  <div data-name="Intro" style="display: grid; grid-template-columns: repeat(12,1fr); column-gap: 24px; align-items: end; padding-top: 56px">
+    <h1 style="grid-column: 1 / span 8; margin: 0; font: 600 68px/1.02 Geist; letter-spacing: -0.045em; text-wrap: balance">A few people in your market just raised their hand.</h1>
+    <div style="grid-column: 9 / span 4; padding-bottom: 6px">
+      <p style="margin: 0; font: 400 17px/1.5 Geist; color: var(--text-2)">traxy reads LinkedIn every hour for the people who fit your ICP, scores what they did, and drafts the first message from your own account.</p>
+      <div style="display: flex; gap: 10px; margin-top: 24px">
+        <div class="btn-red" data-navigate="Get started" data-transition="dissolve" style="cursor: pointer">
+          Find my warm leads 
+          <svg data-icon="stroke-rounded/arrow-right-02" width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0; margin-right: -2px" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </div>
+        <div class="btn-raise">Book a demo</div>
+      </div>
+    </div>
+  </div>
+  <style>
+.peak{position:absolute;width:32px;height:32px;cursor:pointer;z-index:2}
+.peak img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.peak:hover,.peak.on{z-index:6}
+.peak:hover img,.peak.on img{transform:scale(1.12)}
+.tip{position:absolute;left:46px;top:-6px;width:300px;padding:16px;box-sizing:border-box;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px -8px rgba(0,0,0,.10);opacity:0;transform:translateX(-4px);pointer-events:none;transition:opacity .18s,transform .18s cubic-bezier(.2,.8,.2,1);z-index:5}
+.tip.l{left:auto;right:46px;transform:translateX(4px)}
+.peak:hover .tip,.peak.on .tip{opacity:1;transform:none}
+[data-name="Chart"]:has(.peak:not(.on):hover) .peak.on .tip{opacity:0}
+.tn{font:600 15px/1.25 Geist;letter-spacing:-0.01em}
+.tr{font:400 14px/1.3 Geist;color:var(--text-3);margin-top:2px}
+.ts{font:400 14px/1.35 Geist;color:var(--text-2);margin-top:12px}
+.tq{font:400 15px/1.4 Geist;letter-spacing:-0.01em;margin-top:6px}
+.tf{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font:400 14px/1 Geist}
+.tf b{font-weight:600;color:var(--text)}
+.tf span:last-child{color:var(--accent);font-weight:500}
+</style>
+  <div data-name="Chart block" style="margin-top: 56px; display: flex; flex-direction: column; padding-bottom: 56px">
+    <div data-name="Chart header" style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--border)">
+      <div style="display: flex; gap: 12px; align-items: baseline"><span style="font: 500 15px/1 Geist">Buyer intent in your ICP</span><span style="font: 400 14px/1 Geist; color: var(--text-3)">Illustrative week · LinkedIn activity</span></div>
+      <div style="display: flex; gap: 24px; font: 400 14px/1 Geist; color: var(--text-2)"><span style="display: flex; align-items: center; gap: 8px"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--bar)"></i>2,140 example matches</span><span style="display: flex; align-items: center; gap: 8px"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--accent)"></i><span style="color: var(--text); font-weight: 500">6 example signals</span></span></div>
+    </div>
+    <div data-name="Hero chart" style="position: relative; width: 1344px; height: 372px">
+      <svg width="1344" height="300" viewBox="0 0 1344 300" style="position: absolute; left: 0; top: 72px; overflow: visible">
+      <g stroke="#E2E2E2" stroke-width="1"><path d="M192.5 -72V300M384.5 -72V300M576.5 -72V300M768.5 -72V300M960.5 -72V300M1152.5 -72V300"></path></g>
+      <g fill="#A8A8A8">
+        <rect x="3" y="286" width="10" height="14" rx="2"></rect><rect x="19" y="290" width="10" height="10" rx="2"></rect><rect x="35" y="288" width="10" height="12" rx="2"></rect><rect x="51" y="262" width="10" height="38" rx="2"></rect><rect x="67" y="202" width="10" height="98" rx="2"></rect><rect x="99" y="180" width="10" height="120" rx="2"></rect><rect x="115" y="158" width="10" height="142" rx="2"></rect><rect x="131" y="194" width="10" height="106" rx="2"></rect><rect x="147" y="240" width="10" height="60" rx="2"></rect><rect x="163" y="268" width="10" height="32" rx="2"></rect><rect x="179" y="282" width="10" height="18" rx="2"></rect>
+        <rect x="195" y="288" width="10" height="12" rx="2"></rect><rect x="211" y="290" width="10" height="10" rx="2"></rect><rect x="227" y="286" width="10" height="14" rx="2"></rect><rect x="243" y="258" width="10" height="42" rx="2"></rect><rect x="259" y="190" width="10" height="110" rx="2"></rect><rect x="275" y="162" width="10" height="138" rx="2"></rect><rect x="291" y="176" width="10" height="124" rx="2"></rect><rect x="323" y="188" width="10" height="112" rx="2"></rect><rect x="339" y="236" width="10" height="64" rx="2"></rect><rect x="355" y="272" width="10" height="28" rx="2"></rect><rect x="371" y="284" width="10" height="16" rx="2"></rect>
+        <rect x="387" y="284" width="10" height="16" rx="2"></rect><rect x="403" y="288" width="10" height="12" rx="2"></rect><rect x="419" y="288" width="10" height="12" rx="2"></rect><rect x="435" y="264" width="10" height="36" rx="2"></rect><rect x="467" y="172" width="10" height="128" rx="2"></rect><rect x="483" y="184" width="10" height="116" rx="2"></rect><rect x="499" y="166" width="10" height="134" rx="2"></rect><rect x="515" y="202" width="10" height="98" rx="2"></rect><rect x="531" y="244" width="10" height="56" rx="2"></rect><rect x="547" y="266" width="10" height="34" rx="2"></rect><rect x="563" y="280" width="10" height="20" rx="2"></rect>
+        <rect x="579" y="286" width="10" height="14" rx="2"></rect><rect x="595" y="290" width="10" height="10" rx="2"></rect><rect x="611" y="284" width="10" height="16" rx="2"></rect><rect x="627" y="256" width="10" height="44" rx="2"></rect><rect x="643" y="196" width="10" height="104" rx="2"></rect><rect x="659" y="160" width="10" height="140" rx="2"></rect><rect x="691" y="150" width="10" height="150" rx="2"></rect><rect x="707" y="182" width="10" height="118" rx="2"></rect><rect x="723" y="230" width="10" height="70" rx="2"></rect><rect x="739" y="264" width="10" height="36" rx="2"></rect><rect x="755" y="282" width="10" height="18" rx="2"></rect>
+        <rect x="771" y="288" width="10" height="12" rx="2"></rect><rect x="787" y="290" width="10" height="10" rx="2"></rect><rect x="803" y="288" width="10" height="12" rx="2"></rect><rect x="819" y="266" width="10" height="34" rx="2"></rect><rect x="835" y="208" width="10" height="92" rx="2"></rect><rect x="867" y="192" width="10" height="108" rx="2"></rect><rect x="883" y="188" width="10" height="112" rx="2"></rect><rect x="899" y="220" width="10" height="80" rx="2"></rect><rect x="915" y="256" width="10" height="44" rx="2"></rect><rect x="931" y="274" width="10" height="26" rx="2"></rect><rect x="947" y="286" width="10" height="14" rx="2"></rect>
+        <rect x="963" y="290" width="10" height="10" rx="2"></rect><rect x="979" y="292" width="10" height="8" rx="2"></rect><rect x="995" y="290" width="10" height="10" rx="2"></rect><rect x="1011" y="282" width="10" height="18" rx="2"></rect><rect x="1043" y="248" width="10" height="52" rx="2"></rect><rect x="1059" y="242" width="10" height="58" rx="2"></rect><rect x="1075" y="252" width="10" height="48" rx="2"></rect><rect x="1091" y="260" width="10" height="40" rx="2"></rect><rect x="1107" y="270" width="10" height="30" rx="2"></rect><rect x="1123" y="278" width="10" height="22" rx="2"></rect><rect x="1139" y="288" width="10" height="12" rx="2"></rect>
+        <rect x="1155" y="292" width="10" height="8" rx="2"></rect><rect x="1171" y="292" width="10" height="8" rx="2"></rect><rect x="1187" y="290" width="10" height="10" rx="2"></rect><rect x="1203" y="284" width="10" height="16" rx="2"></rect><rect x="1219" y="270" width="10" height="30" rx="2"></rect><rect x="1235" y="256" width="10" height="44" rx="2"></rect><rect x="1251" y="250" width="10" height="50" rx="2"></rect><rect x="1267" y="254" width="10" height="46" rx="2"></rect><rect x="1283" y="248" width="10" height="52" rx="2"></rect><rect x="1299" y="240" width="10" height="60" rx="2"></rect><rect x="1315" y="260" width="10" height="40" rx="2"></rect><rect x="1331" y="284" width="10" height="16" rx="2"></rect>
+      </g>
+      <g fill="#D63823" class="hr">
+        <rect x="83" y="88" width="10" height="212" rx="2"></rect><rect x="307" y="52" width="10" height="248" rx="2"></rect><rect x="451" y="104" width="10" height="196" rx="2"></rect><rect x="675" y="28" width="10" height="272" rx="2"></rect><rect x="851" y="72" width="10" height="228" rx="2"></rect><rect x="1027" y="132" width="10" height="168" rx="2"></rect>
+      </g>
+      <path d="M0 300.5H1344" stroke="#CFCFCF"></path>
+    </svg>
+      <div class="peak" style="left: 72px; top: 120px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 20% 0%/600% 500% no-repeat"></span>
+        <div class="tip">
+          <div class="tn">Maren Holt</div>
+          <div class="tr">VP Sales, Pallas Freight</div>
+          <div class="ts">Commented · Mon 10:52</div>
+          <div class="tq">“We’re rebuilding outbound for Q3. Open to ideas that aren’t another list vendor.”</div>
+          <div class="tf"><span><b>94</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+      <div class="peak" style="left: 296px; top: 84px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 100% 0%/600% 500% no-repeat"></span>
+        <div class="tip">
+          <div class="tn">Daniel Ortiz</div>
+          <div class="tr">Director of RevOps, Halden</div>
+          <div class="ts">Commented on a competitor’s post · Tue 15:20</div>
+          <div class="tq">“Our SDRs spend half the day building lists. There has to be a better way.”</div>
+          <div class="tf"><span><b>89</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+      <div class="peak" style="left: 440px; top: 136px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 60% 25%/600% 500% no-repeat"></span>
+        <div class="tip">
+          <div class="tn">Priya Anand</div>
+          <div class="tr">Head of Growth, Northpeak</div>
+          <div class="ts">Liked 3 posts on signal-based selling · Wed 08:40</div>
+          <div class="tf"><span><b>86</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+      <div class="peak" style="left: 664px; top: 60px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 20% 50%/600% 500% no-repeat"></span>
+        <div class="tip">
+          <div class="tn">Lena Fischer</div>
+          <div class="tr">CRO, Brightloom</div>
+          <div class="ts">Viewed your profile twice · Thu 13:05</div>
+          <div class="tq">Follows two of your customers and your founder.</div>
+          <div class="tf"><span><b>92</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+      <div class="peak" style="left: 840px; top: 104px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 0% 25%/600% 500% no-repeat"></span>
+        <div class="tip">
+          <div class="tn">Marcus Webb</div>
+          <div class="tr">VP Revenue, Corvid Data</div>
+          <div class="ts">New in role · Fri 10:15</div>
+          <div class="tq">Three weeks in and hiring four SDRs.</div>
+          <div class="tf"><span><b>88</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+      <div class="peak on" style="left: 1016px; top: 164px" role="button" tabindex="0" aria-label="Show sample lead">
+        <span class="web-avatar" aria-hidden="true" style=";background:url(/traxyai/img/c00ba67283db.webp) 40% 0%/600% 500% no-repeat"></span>
+        <div class="tip" style="width: 272px; top: -132px">
+          <div class="tn">Theo Brandt</div>
+          <div class="tr">Founder, Kestrel Labs</div>
+          <div class="ts">Posted · Sat 08:30</div>
+          <div class="tq">“Anyone using something that finds intent on LinkedIn? Sales Nav isn’t cutting it.”</div>
+          <div class="tf"><span><b>91</b> ICP fit</span><span>Draft reply →</span></div>
+        </div>
+      </div>
+    </div>
+    <div data-name="Day axis" style="display: grid; grid-template-columns: repeat(7,1fr); font: 400 14px/1 Geist; color: var(--text-3)"><span style="padding: 12px 0 0 0">Mon 12</span><span style="padding: 12px 0 0 8px">Tue 13</span><span style="padding: 12px 0 0 8px">Wed 14</span><span style="padding: 12px 0 0 8px">Thu 15</span><span style="padding: 12px 0 0 8px">Fri 16</span><span style="padding: 12px 0 0 8px">Sat 17</span><span style="padding: 12px 0 0 8px">Sun 18</span></div>
+  </div>
+  <style data-name="Chart intro">
+.hr rect{transform-box:fill-box;transform-origin:50% 100%;animation:hign .85s cubic-bezier(.3,1.25,.5,1) var(--d) backwards}
+.hr rect:nth-child(1){--d:.45s;--s:.189}.hr rect:nth-child(2){--d:.7s;--s:.226}.hr rect:nth-child(3){--d:.86s;--s:.153}.hr rect:nth-child(4){--d:1.11s;--s:.257}.hr rect:nth-child(5){--d:1.31s;--s:.211}.hr rect:nth-child(6){--d:1.5s;--s:.214}
+@keyframes hign{0%{opacity:0;transform:scaleY(var(--s))}1%{opacity:1;transform:scaleY(var(--s))}100%{opacity:1;transform:scaleY(1)}}
+[data-name="Hero chart"]>.peak{animation:hclimb .85s cubic-bezier(.3,1.25,.5,1) var(--d) backwards}
+[data-name="Hero chart"]>.peak:nth-of-type(1){--d:.45s;--o:172px}[data-name="Hero chart"]>.peak:nth-of-type(2){--d:.7s;--o:192px}[data-name="Hero chart"]>.peak:nth-of-type(3){--d:.86s;--o:166px}[data-name="Hero chart"]>.peak:nth-of-type(4){--d:1.11s;--o:202px}[data-name="Hero chart"]>.peak:nth-of-type(5){--d:1.31s;--o:180px}[data-name="Hero chart"]>.peak:nth-of-type(6){--d:1.5s;--o:132px}
+@keyframes hclimb{0%{opacity:0;transform:translateY(var(--o))}1%{opacity:1;transform:translateY(var(--o))}100%{opacity:1;transform:none}}
+</style></div><section class="concept-caption"><strong>Alternate direction</strong><h2>Buyer intent as a live chart</h2><p>I included this as another direction I could explore further. I preferred the painted concept because it gives Traxy a more distinctive identity beyond the hero.</p><small>The chart, names, scores and quotes here are illustrative. Portraits are from Traxy’s demo.</small><a href="/traxyai/">Back to the main concept →</a></section><div class="concept-nav"><span>Traxy redesign · Concept by Henry Brewer</span><nav aria-label="Concept versions"><a href="/traxyai/">Main concept</a><a href="/traxyai/brand/">Brand kit</a><a href="/traxyai/chart.html">Alternate hero</a></nav></div></body></html>
