@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/((?!deck(?:/|$)).*)",
+      "source": "/((?!deck(?:/|$)|traxyai(?:/|$)).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -95,6 +95,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'self' 'sha256-Hm/O5JFwRDCbQ91lwiiwibnFQ66tnqj1NcM3wCpTrlU='; default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         }
       ]
     }
