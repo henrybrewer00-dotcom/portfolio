@@ -20,6 +20,21 @@
       "source": "/about/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/traxyai",
+      "destination": "/traxy",
+      "permanent": false
+    },
+    {
+      "source": "/traxyai/",
+      "destination": "/traxy",
+      "permanent": false
+    },
+    {
+      "source": "/traxyai/index.html",
+      "destination": "/traxy",
+      "permanent": false
     }
   ],
   "headers": [
