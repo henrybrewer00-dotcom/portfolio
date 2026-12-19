@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>traxy | Pricing</title><style>@font-face{font-family:"Inter";src:url(/traxy/fonts/inter-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:"Inter Tight";src:url(/traxy/fonts/inter-tight-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:"Geist";src:url(/traxy/fonts/geist-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}:root{--accent:#111111;--accent-fg:#ffffff;--accent-hover:#2a2a2a;--accent-soft:#f4f4f4;--bg:#ffffff;--border:#ececec;--border-strong:#d9d9d9;--font-body:'Inter', sans-serif;--font-display:'Geist', sans-serif;--ink-night:#1b2233;--periwinkle:#7e8fe6;--periwinkle-soft:#eef0fc;--shade:#f4f4f4;--success:#1a7f46;--success-soft:#e7f4ec;--surface:#ffffff;--surface-2:#f4f4f4;--text:#111111;--text-2:#5c5c5c;--text-3:#676767;--tint-lavender:#e9e3f4;--tint-peach:#f5e5da;--tint-sage:#e1ebdd;--tint-sky:#dde7f0;--v4-band:#f4f4f4;--v4-butter:#ffe08a;--v4-ink:#161616;--v4-lilac:#c3b4f2;--v4-stage:#f5a3c7;--v4-stage-deep:#d93d7e;--font-sans:'Inter Tight','Inter',sans-serif;--violet:#7a3ee8;--traxy-shade:rgba(18,14,23,.66);--traxy-clear:rgba(18,14,23,0);--traxy-outline:rgba(255,255,255,.72);--traxy-shadow:rgba(0,0,0,.16);--traxy-pressed:rgba(0,0,0,.14);--hz-bg:#F2F2F2;--hz-surface:#FFFFFF;--hz-text:#151515;--hz-text-2:#555555;--hz-text-3:#636363;--hz-border:#E0E0E0;--hz-accent:#c73320;--hz-accent-fg:#FFFFFF;--hz-surface-2:#E9E9E9;--hz-accent-soft:#FBE4E0;--hz-border-strong:#CFCFCF;--hz-bar:#A8A8A8;--hz-accent-hover:#ba301f;--hz-radius-sm:8px;--hz-radius-md:12px;--hz-font-sans:'Geist', sans-serif}*{box-sizing:border-box;margin:0}body{font:14px/1.4 Inter,sans-serif;color:var(--text)}button,input,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}</style><link rel="stylesheet" href="/traxy/layout.css"><script defer src="/traxy/preview.js"></script></head><body><div data-frame="Pricing" style="width: 1440px; height: fit-content; background: #F2F2F2; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 0 48px; font-family: Geist, sans-serif; color: #151515; font-feature-settings: 'tnum'">
+  <style>
+.btn-red{height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;font:500 15px/1 Geist;letter-spacing:-0.01em;color:#fff;border:2px solid transparent;outline:1px solid var(--hz-accent);outline-offset:-1px;background:linear-gradient(var(--hz-accent),var(--hz-accent)) padding-box,linear-gradient(180deg,rgba(255,255,255,.33),rgba(255,255,255,0) 50%) border-box,var(--hz-accent) border-box;box-shadow:inset 0 0 5px 1px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.16);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-red:hover{background:linear-gradient(var(--hz-accent-hover),var(--hz-accent-hover)) padding-box,linear-gradient(180deg,rgba(255,255,255,.33),rgba(255,255,255,0) 50%) border-box,var(--hz-accent-hover) border-box}
+.btn-red:active{transform:translateY(.5px);box-shadow:inset 0 0 5px 1px rgba(255,255,255,.16),0 1px 1px rgba(0,0,0,.14)}
+.btn-raise{height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;font:500 15px/1 Geist;letter-spacing:-0.01em;color:var(--hz-text);background:#FBFBFB;box-shadow:0 0 0 1px #DCDCDC,inset 0 1px 0 #fff,0 .5px 1px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.03);cursor:pointer;transition:background .15s,transform .15s}
+.btn-raise:hover{background:#fff}
+.btn-raise:active{transform:translateY(.5px)}
+.nl{color:var(--hz-text-2);text-decoration:none;transition:color .15s}
+.nl:hover{color:var(--hz-text)}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;width:240px;height:40px;padding:3px;border-radius:10px;background:#E4E4E4;box-sizing:border-box;font:500 14px/1 Geist}
+.seg .th{position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:34px;border-radius:7px;background:#FBFBFB;box-shadow:0 0 0 1px #DCDCDC,inset 0 1px 0 #fff,0 .5px 1px rgba(0,0,0,.08);transition:transform .28s cubic-bezier(.3,1.2,.5,1)}
+.seg.y .th{transform:translateX(100%)}
+.seg span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--hz-text-3);transition:color .2s}
+.seg span.on{color:var(--hz-text)}
+.pr{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;height:116px;border-top:1px solid var(--hz-border)}
+.pr:last-child{border-bottom:1px solid var(--hz-border)}
+.pr .nm{grid-column:1 / span 3;font:600 28px/1 Geist;letter-spacing:-0.035em}
+.pr .fo{grid-column:4 / span 4;font:400 16px/1.45 Geist;color:var(--hz-text-2)}
+.pr .pc{grid-column:9 / span 2;display:flex;align-items:baseline;gap:6px;font:600 40px/1 Geist;letter-spacing:-0.045em}
+.pr .pc small{font:400 14px/1 Geist;letter-spacing:0;color:var(--hz-text-3)}
+.pr .go{grid-column:11 / span 2;display:flex;justify-content:flex-end}
+.inc{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.inc div{display:flex;gap:12px;align-items:baseline;padding:18px 0;border-top:1px solid var(--hz-border);font:400 16px/1.4 Geist}
+.inc div span{color:var(--hz-text-3);font:400 13px/1 'Geist Mono',monospace;width:20px;flex-shrink:0}
+.fl a{display:block;font:400 15px/1 Geist;color:var(--hz-text-2);text-decoration:none;margin-top:14px}
+.fl a:hover{color:var(--hz-text)}
+.fl b{font:500 14px/1 Geist;color:var(--hz-text)}
+</style>
+  <div data-name="Nav" style="height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--hz-border); flex-shrink: 0">
+    <div data-name="Logo" data-navigate="Home" data-transition="dissolve" style="display: flex; align-items: center; gap: 8px; width: 280px; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 26 26" fill="#151515"><rect x="6" y="2" width="4.5" height="17" rx="2.25"></rect><path d="M6 15.5h4.5c0 2 1 3 3 3H15V23h-1.5C8.8 23 6 20.2 6 15.5Z"></path><rect x="2" y="7" width="12" height="4.2" rx="2.1"></rect><circle cx="17.8" cy="9.1" r="2.1"></circle><circle cx="21.6" cy="9.1" r="1.6" opacity=".6"></circle><circle cx="24.6" cy="9.1" r="1.1" opacity=".35"></circle></svg>
+      <span style="font: 600 20px/1 Geist; letter-spacing: -0.04em">traxy</span>
+    </div>
+    <div style="display: flex; gap: 32px; font: 400 15px/1 Geist"><a class="nl" href="#">Product</a><a class="nl" href="#">Agencies</a><a class="nl" href="#">Customers</a><a class="nl" href="#" style="color: var(--hz-text)">Pricing</a><a class="nl" href="#">API</a></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: 280px; font: 400 15px/1 Geist">
+      <a class="nl" href="#">Log in</a>
+      <div data-name="Nav CTA" class="btn-red" data-navigate="Get started" data-transition="dissolve" style="height: 36px; padding: 0 14px; font-size: 14px; cursor: pointer">Get started</div>
+    </div>
+  </div>
+  <div data-name="Pricing" data-state="{&quot;yearly&quot;:false}">
+    <div style="display: grid; grid-template-columns: repeat(12,1fr); column-gap: 24px; align-items: end; padding: 72px 0 56px">
+      <h1 style="grid-column: 1 / span 8; margin: 0; font: 600 68px/1.02 Geist; letter-spacing: -0.045em; text-wrap: balance">Every plan reads the same market. You choose how much of it.</h1>
+      <div style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+        <p style="margin: 0; font: 400 17px/1.5 Geist; color: var(--hz-text-2)">All features on every plan. Plans differ only in lead volume, campaigns and sender capacity.</p>
+        <div data-name="Billing toggle" class="seg" data-class="y:yearly">
+          <div class="th"></div>
+          <span data-class="on:!yearly" class="on" data-set="yearly=false">Monthly</span>
+          <span data-class="on:yearly" data-set="yearly=true">Yearly · 20% off</span>
+        </div>
+      </div>
+    </div>
+    <div data-name="Plans">
+      <div class="pr">
+        <div class="nm">Pro</div>
+        <div class="fo">One founder or a small team starting outbound.</div>
+        <div class="pc" style="align-items: flex-end"><span style="display: block; height: 40px; overflow: hidden"><span data-when="{&quot;yearly&quot;:&quot;transform:translateY(-40px)&quot;}" style="display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.3,1.2,.5,1)"><span style="display: block; height: 40px">$149</span><span style="display: block; height: 40px">$119</span></span></span><small style="padding-bottom: 5px">/ month</small></div>
+        <div class="go" data-navigate="Get started" data-transition="dissolve" style="cursor: pointer">
+          <div data-name="Choose Pro" class="btn-raise">Start with Pro</div>
+        </div>
+      </div>
+      <div class="pr">
+        <div class="nm">Advanced</div>
+        <div class="fo">A sales team running several campaigns at once.</div>
+        <div class="pc" style="align-items: flex-end"><span style="display: block; height: 40px; overflow: hidden"><span data-when="{&quot;yearly&quot;:&quot;transform:translateY(-40px)&quot;}" style="display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.3,1.2,.5,1) .05s"><span style="display: block; height: 40px">$399</span><span style="display: block; height: 40px">$319</span></span></span><small style="padding-bottom: 5px">/ month</small></div>
+        <div class="go" data-navigate="Get started" data-transition="dissolve" style="cursor: pointer">
+          <div data-name="Choose Advanced" class="btn-raise">Start with Advanced</div>
+        </div>
+      </div>
+      <div class="pr">
+        <div class="nm">Scale</div>
+        <div class="fo">Larger teams with more senders and a higher lead volume.</div>
+        <div class="pc" style="align-items: flex-end"><span style="display: block; height: 40px; overflow: hidden"><span data-when="{&quot;yearly&quot;:&quot;transform:translateY(-40px)&quot;}" style="display: flex; flex-direction: column; transition: transform .5s cubic-bezier(.3,1.2,.5,1) .1s"><span style="display: block; height: 40px">$1,099</span><span style="display: block; height: 40px">$879</span></span></span><small style="padding-bottom: 5px">/ month</small></div>
+        <div class="go" data-navigate="Get started" data-transition="dissolve" style="cursor: pointer">
+          <div data-name="Choose Scale" class="btn-raise">Start with Scale</div>
+        </div>
+      </div>
+      <div class="pr">
+        <div class="nm">Agencies</div>
+        <div class="fo">Priced by the number of clients, with each client’s campaigns kept separate.</div>
+        <div class="pc" style="font-size: 32px">Custom</div>
+        <div class="go">
+          <div data-name="Talk to us" role="link" class="btn-raise">Talk to us</div>
+        </div>
+      </div>
+    </div>
+    <div data-name="Implementation note" style="margin-top: 16px; font: 400 14px/1.5 Geist; color: var(--hz-text-3)"><span data-show="!yearly">One-time $1,000 implementation fee, waived on yearly plans.</span><span data-show="yearly">Yearly billing waives the one-time $1,000 implementation fee.</span></div>
+  </div>
+  <div data-name="Included" style="display: grid; grid-template-columns: repeat(12,1fr); column-gap: 24px; padding: 104px 0; margin-top: 104px; border-top: 1px solid var(--hz-border)">
+    <div style="grid-column: 1 / span 4">
+      <h2 style="margin: 0; font: 600 48px/1.04 Geist; letter-spacing: -0.04em; text-wrap: balance">On every plan</h2>
+      <p style="margin: 20px 0 0; font: 400 18px/1.5 Geist; color: var(--hz-text-2); max-width: 340px">The same engine, whatever you pay. Extra leads, website visitor identification, extra senders and phone numbers are add-ons on any plan.</p>
+    </div>
+    <div class="inc" style="grid-column: 6 / span 7">
+      <div><span>01</span>Hourly LinkedIn signal monitoring</div>
+      <div><span>04</span>Personalised LinkedIn and email outreach</div>
+      <div><span>02</span>ICP scoring, 50% fit and up</div>
+      <div><span>05</span>Sent from your own accounts</div>
+      <div><span>03</span>Enrichment and research per lead</div>
+      <div><span>06</span>Approval before anything sends</div>
+    </div>
+  </div>
+  <div data-name="Footer" style="border-top: 1px solid var(--hz-border); padding: 56px 0 48px; display: grid; grid-template-columns: repeat(12,1fr); column-gap: 24px">
+    <div style="grid-column: 1 / span 4">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <svg width="22" height="22" viewBox="0 0 26 26" fill="#151515"><rect x="6" y="2" width="4.5" height="17" rx="2.25"></rect><path d="M6 15.5h4.5c0 2 1 3 3 3H15V23h-1.5C8.8 23 6 20.2 6 15.5Z"></path><rect x="2" y="7" width="12" height="4.2" rx="2.1"></rect><circle cx="17.8" cy="9.1" r="2.1"></circle><circle cx="21.6" cy="9.1" r="1.6" opacity=".6"></circle><circle cx="24.6" cy="9.1" r="1.1" opacity=".35"></circle></svg>
+        <span style="font: 600 20px/1 Geist; letter-spacing: -0.04em">traxy</span>
+      </div>
+      <div style="font: 400 14px/1.5 Geist; color: var(--hz-text-3); margin-top: 16px; max-width: 260px">See who’s interested in what you sell, and when to reach out.</div>
+    </div>
+    <div class="fl" style="grid-column: 7 / span 2"><b>Product</b><a href="#">How it works</a><a href="#">Signals</a><a href="#" data-navigate="Pricing">Pricing</a></div>
+    <div class="fl" style="grid-column: 9 / span 2"><b>Customers</b><a href="#">Superfiliate</a><a href="#">Agencies</a></div>
+    <div class="fl" style="grid-column: 11 / span 2"><b>Company</b><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div style="padding: 0 0 32px; font: 400 13px/1 Geist; color: var(--hz-text-3)">© 2026 traxy. All rights reserved.</div>
+</div></body></html>

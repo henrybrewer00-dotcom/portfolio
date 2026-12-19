@@ -1,0 +1,1 @@
+(function(){var w=document.currentScript&&document.currentScript.parentNode;if(!w||!w.classList)return;w.classList.add('arm');if(!('IntersectionObserver' in window)){w.classList.add('go');return}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){w.classList.add('go')},350);io.disconnect()}},{threshold:.7});io.observe(w)})();

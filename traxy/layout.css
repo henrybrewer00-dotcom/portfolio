@@ -1,0 +1,76 @@
+[data-frame]{margin:auto;min-height:100vh}
+[data-set],[data-navigate],button{cursor:pointer}
+[data-frame] :focus-visible{outline:2px solid #8256de!important;outline-offset:3px}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body:has([data-frame]:not([data-frame=Home])){background:var(--hz-bg)}
+[data-frame] [data-name=Navbar] a,[data-frame] [data-name=Actions] a,.ink,.soft,.btn-raise{white-space:nowrap}
+@media(min-width:901px) and (max-width:1439px){[data-frame]{zoom:var(--ratio)}}
+@media(max-width:900px){
+ [data-frame],.hero{width:100%!important}
+ .hero{height:auto!important}
+ [data-name=Navbar]{padding:0 18px!important}
+ [data-name=Navbar]>div:nth-child(2)>a:not([data-navigate]),[data-name=Nav]>div:nth-child(2)>a:not([data-navigate]){display:none}
+ [data-name=Navbar]>div:nth-child(2),[data-name=Nav]>div:nth-child(2){gap:14px!important}
+ .hero [data-name=Headline]{padding:28px 20px 0!important}
+ .hero h1{white-space:normal!important;font-size:clamp(40px,9vw,62px)!important;line-height:1.04!important;text-wrap:balance}
+ .hero br{display:none}
+ [data-name=Actions]{padding:24px 20px 0!important;flex-wrap:wrap;gap:16px}
+ [data-name=Actions]>div+div{margin:0!important;white-space:normal;font-size:13px!important}
+ [data-name="Clip panel"]{margin:28px 10px 0!important;padding-top:calc(36px * var(--clip))!important;height:calc(530px * var(--clip))!important}
+ .hero .box{zoom:var(--clip);flex:none!important}
+ .v5>section:not([data-name=FAQ]):not([data-name=Closing]){zoom:var(--ratio)}
+ [data-name=FAQ]{padding:48px 20px!important}
+ [data-name=FAQ]>div{display:flex!important;flex-direction:column;width:100%!important;gap:24px!important}
+ [data-name=FAQ]>div>div:first-child{display:none!important}
+ [data-name=FAQ]>div:before{content:"FAQ";font:400 42px Geist;letter-spacing:-.04em}
+ .q5 button{font-size:20px!important;padding:18px 0!important}
+ .q5 p{font-size:16px!important}
+ [data-name=Closing]{padding:32px 16px!important}
+ [data-name=Closing] h2{font-size:40px!important;text-wrap:balance}
+ [data-name=Closing]>p{font-size:18px!important}
+ [data-name=Closing]>div{max-width:100%}
+ [data-name=Closing] .soft,[data-name=Closing] .ink{padding:0 16px}
+ [data-name="Closing painting"]{height:230px!important;margin-top:30px!important}
+ footer{width:100%!important;padding:32px 4px!important}
+ footer [data-name=Grid]{grid-template-columns:1fr 1fr!important;gap:28px!important}
+ footer [data-name=Grid]>div:first-child, footer [data-name=Grid]>div:nth-child(3){grid-column:1/-1}
+ footer [data-name=Bottom]{flex-wrap:wrap;gap:16px}
+ [data-frame]:not([data-frame=Home]){padding:0 20px!important}
+ [data-name=Nav]>div{width:auto!important;gap:8px!important}
+ [data-name=Nav]>div:last-child .nl{display:none}
+ [data-name=Pricing]>div:first-child,[data-name=Included],[data-name="Form area"],[data-name=Summary],div[data-name=Footer]{display:flex!important;flex-direction:column;gap:26px!important;align-items:stretch!important;height:auto!important;margin:0!important;padding:40px 0!important}
+ [data-frame]:not([data-frame=Home]) h1{font-size:44px!important}
+ [data-name=Plans] .pr{display:flex;flex-direction:column;align-items:flex-start;height:auto;gap:14px;padding:26px 0}
+ [data-name=Plans] .pr>*{width:auto!important}
+ [data-name="Chart block"]{zoom:var(--ratio);width:1344px;align-self:center}
+ [data-name=People]{grid-template-columns:repeat(2,1fr)!important;gap:16px}
+}
+[data-name="Big range"]{display:flex;align-items:center}
+@media(max-width:900px){
+ .v5>section[data-name=Declaration]{zoom:1!important;padding:48px 20px!important}
+ [data-name=Declaration]>p.d{font-size:clamp(26px,5vw,40px)!important;color:var(--text)!important;animation:none!important}
+ [data-name=Declaration]>div{width:100%!important;height:auto!important;padding:20px!important;flex-direction:column!important;gap:14px!important;margin-top:26px!important}
+ [data-name=Declaration]>div>span{max-width:100%!important;text-align:center!important}
+ [data-name=Logos]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;width:100%}
+ [data-name=Logos] img{width:100%!important;object-fit:contain}
+ [data-name=Header]{display:block!important}
+ [data-name=Header]>h2{font-size:clamp(66px,calc(33px / var(--ratio)),126px)!important}
+ [data-name=Header]>p{max-width:100%!important;margin-top:30px!important;font-size:clamp(24px,calc(16px / var(--ratio)),64px)!important}
+}
+.vc-cover [data-name="Cover"]{transition:opacity .25s!important}
+.vc-cover [data-name="Cover"][aria-expanded=true]{opacity:0;transition-delay:.55s!important}
+.vc-cover [data-name="Open on YouTube"]{z-index:2}
+.vc-cover iframe{background:#141414}
+[data-name="Quote"]{flex-shrink:1}
+@media(max-width:700px){
+ .v5>section[data-name=Testimonials]{zoom:1!important;padding:52px 12px 8px!important}
+ [data-name=Testimonials]>h2{font-size:36px!important}
+ .tq-auto{width:100%!important;height:auto!important;display:flex;flex-direction:column;gap:12px;padding:14px;margin-top:22px!important}
+ .tq-auto [data-name="Quote card"],.tq-auto [data-name="Customer rail"]{position:relative!important;inset:auto!important;width:100%!important;transform:none!important;padding:14px!important}
+ .tq-auto [data-name="Slides"]{height:290px!important}
+ .tqs .num{font-size:36px!important}
+ .tqs>div:first-child{flex-wrap:wrap;gap:4px!important}
+ .tqs p,.tqs>div:first-child>span:not(.num){font-size:16px!important}
+ .tq-auto .tq-row{min-height:54px}
+}
