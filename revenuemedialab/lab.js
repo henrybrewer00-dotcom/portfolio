@@ -1,0 +1,4 @@
+const fit=()=>{let w=document.documentElement.clientWidth;document.body.style.setProperty('--zoom',w/1440);document.body.style.setProperty('--art',Math.min(1,w*.9/595))};fit();addEventListener('resize',fit);
+for(const el of document.querySelectorAll('[data-url]')){el.onclick=()=>location.assign(el.dataset.url);if(el.tagName!=='BUTTON')el.onkeydown=e=>{if(e.key==='Enter')el.click()}}
+const topics=[...document.querySelectorAll('.askTopic')];for(let e of document.querySelectorAll('[data-when]'))e.base=e.style.cssText;
+function topic(n){for(let e of document.querySelectorAll('[data-when]')){let s=JSON.parse(e.dataset.when);let k=Object.keys(s).find(k=>k.includes('!=')?Number(k.at(-1))!==n:Number(k.at(-1))===n);e.style.cssText=e.base+';'+(s[k]||'');if(e.parentElement.dataset.name==='Answer sheets')e.setAttribute('aria-hidden',k.includes('!='))}topics.forEach((e,i)=>e.setAttribute('aria-pressed',i===n))}topics.forEach((e,i)=>e.onclick=()=>topic(i));topic(0);
