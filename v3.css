@@ -191,3 +191,9 @@ body.peek #ghost{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .h,.h *,a,button,.scene,.me,.tag,.knob{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' shape-rendering='crispEdges'%3E%3Cpath d='M6 1h2v1h1v5h2v1h2v1h2v1h1v1h1v5h-1v2h-1v2h-9v-2h-1v-2h-1v-1h-1v-1h-1v-1h-1v-3h3v1h1V2h1z' fill='%23141414'/%3E%3Cpath d='M7 2h1v7h1V8h2v1h1v1h2v1h1v1h1v4h-1v2h-1v2h-7v-2h-1v-2h-1v-1h-1v-1h-1v-1h-1v-1h2v1h1v1h1V2z' fill='%23fff'/%3E%3C/svg%3E") 7 1,pointer}
 .h:hover .t{background:var(--cheek);border-radius:2px}
+
+/* tl;dr hero */
+.bio .tl{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--halftone);margin-bottom:18px}
+.bio p{margin-bottom:14px}
+.bio p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,20,20,.35);text-underline-offset:4px}
+.bio p:nth-child(4){transition-delay:.85s}.bio p:nth-child(5){transition-delay:1s}
