@@ -13,12 +13,13 @@ if(!document.getElementById("bio").children.length)document.getElementById("bio"
  `Made an autonomous pentesting system. 12 hours after I built it, it found a hole exposing 40,000+ Shopify accounts.`,
  `Made the world's fastest compute platform for AI agents (private beta, <a href="https://hornet.sh" target="_blank" rel="noopener">hornet.sh</a>).`,
  `Building ${L("temper","Temper","temper")}, which catches what AI coding agents break and rolls it back. 3rd at EVOLVE.`,
- `Won 5 ${L("wins","hackathons","wins")}. I'm 14 and self-taught.`
+ `Won 5 ${L("wins","hackathons","wins")}.`,
+ `I'm 14 and working on two skills: <a href="#engineering">engineering</a> and <a href="#marketing">marketing</a>.`
 ].map(p=>`<p>${p}</p>`).join("");
 
 /* ---------- data ---------- */
 const D={
- dev:{img:"contrib",fit:"contain",k:"1,518 this year",t:"GitHub contributions",d:"My commits, pull requests and issues on GitHub.",url:"https://github.com/henrybrewer00-dotcom"},
+ dev:{img:"contrib",fit:"contain",k:"1,621 in the last year",t:"GitHub contributions",d:"My commits, pull requests and issues on GitHub.",url:"https://github.com/henrybrewer00-dotcom"},
  net:{type:"social"},
  temper:{img:"temper",k:"building now",t:"Temper",d:"Watches what your agents ship, undoes what breaks, and checks every change first.",url:"https://temper-beta.vercel.app"},
  design:{type:"pair",k:"design",t:"ReMynd landing page",d:"Before and after my redesign.",url:"https://remynd.coduck.app"},
@@ -36,7 +37,7 @@ const FEATS=[
  {img:"oss",file:"sympy — pull request",t:"Open source",k:"pull requests",d:"Small fixes to SymPy, Biome and Astro.",l:[["GitHub","https://github.com/henrybrewer00-dotcom"]]},
 
 ];
-const ALSO=[["Crawft","past","I cofounded Crawft, an AI monitoring tool for schools. I was CTO until I sold my stake."],["SiteLight","side project","Built in 24 hours. Scaled to its first client in 10 days ($2)."],["S.I.E.G.E.","hardware","A small car that chases my dogs around the house."],["ROV sub","in progress","An underwater remote-controlled submarine I'm still building."]];
+const ALSO=[["Crawft","past","I cofounded Crawft, an AI monitoring tool for schools, and was CTO. Then I left."],["S.I.E.G.E.","hardware","A small car that chases my dogs around the house."],["ROV sub","in progress","An underwater remote-controlled submarine I'm still building."]];
 const lk=l=>l?`<div class="lk">${l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>`:"";
 const SEL=`<span class="sel"><b></b><b></b><b></b><b></b></span>`;
 if(!document.getElementById("feats").children.length)document.getElementById("feats").innerHTML=FEATS.map(f=>{

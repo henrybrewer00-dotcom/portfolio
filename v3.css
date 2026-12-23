@@ -197,3 +197,6 @@ body.peek #ghost{display:block}
 .bio p{margin-bottom:14px}
 .bio p a{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,20,20,.35);text-underline-offset:4px}
 .bio p:nth-child(4){transition-delay:.85s}.bio p:nth-child(5){transition-delay:1s}
+.bio p:nth-child(6){transition-delay:1.15s}
+.grp{margin-top:140px}
+@media (max-width:700px){.grp{margin-top:90px}}
