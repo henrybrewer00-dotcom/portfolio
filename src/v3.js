@@ -13,7 +13,7 @@ if(!document.getElementById("bio").children.length)document.getElementById("bio"
  `Made an autonomous pentesting system. 12 hours after I built it, it found a hole exposing 40,000+ Shopify accounts.`,
  `Made the world's fastest compute platform for AI agents (private beta, <a href="https://hornet.sh" target="_blank" rel="noopener">hornet.sh</a>).`,
  `Building ${L("temper","Temper","temper")}, which catches what AI coding agents break and rolls it back. 3rd at EVOLVE.`,
- `Won 5 ${L("wins","hackathons","wins")}. 14, from Austin, self-taught.`
+ `Won 5 ${L("wins","hackathons","wins")}. I'm 14 and self-taught.`
 ].map(p=>`<p>${p}</p>`).join("");
 
 /* ---------- data ---------- */
